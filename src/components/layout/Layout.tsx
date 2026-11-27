@@ -1,6 +1,8 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { MinimalHeader } from './MinimalHeader';
-import { Header } from './Header';
+import { landingBrand } from '@/components/landing/brand';
+import { useAppStore } from '@/store/app-store';
+import '@/components/landing/landing.css';
 import { AppSidebar } from './AppSidebar';
 import { SidebarTopBar } from './SidebarTopBar';
 import { MobileNav } from './MobileNav';
@@ -10,13 +12,14 @@ const isHome = (path: string) => path === '/' || path === '';
 export function Layout() {
   const location = useLocation();
   const onHome = isHome(location.pathname);
+  const theme = useAppStore(state => state.theme);
 
   if (onHome) {
     return (
-      <div className="min-h-screen bg-background">
-        <div className="fixed inset-0 grid-pattern pointer-events-none opacity-50" />
+      <div className="lp-shell" style={landingBrand(theme)}>
+        <a className="lp-skip" href="#landing-main">Skip to content</a>
         <MinimalHeader />
-        <main className="relative pt-14 md:pt-16 pb-20 md:pb-8 min-h-screen">
+        <main id="landing-main" tabIndex={-1}>
           <Outlet />
         </main>
         <MobileNav />
