@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Menu, Moon, Sun, UserRound } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Pause, Play, Sun, UserRound } from 'lucide-react';
+import { useFlightMedia } from '@/components/landing/useFlightMedia';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { BrandMark } from '@/components/landing/BrandMark';
 import { useAuthStore } from '@/store/auth-store';
@@ -12,11 +13,13 @@ const homeLinks = [
   ['/community', 'Community'], ['/about', 'About'],
 ];
 
-export function MinimalHeader() {
+export function MinimalHeader({ paused, onToggleMotion }: { paused: boolean; onToggleMotion: () => void }) {
   const { isAuthenticated, user, logout } = useAuthStore();
   const { theme, toggleTheme } = useAppStore();
   const top = useRef<HTMLSpanElement>(null);
   const [solid, setSolid] = useState(false);
+  const reduced = useFlightMedia('(prefers-reduced-motion: reduce)');
+  const motionLabel = paused ? 'Resume motion' : 'Pause motion';
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setSolid(!entry.isIntersecting));
     if (top.current) observer.observe(top.current);
@@ -33,6 +36,9 @@ export function MinimalHeader() {
           {homeLinks.map(([path, label]) => <Link key={path} to={path}>{label}</Link>)}
         </nav>
         <div className="lp-account">
+          {!reduced && <button className="lp-theme lp-motion" aria-label={motionLabel} aria-pressed={paused} onClick={onToggleMotion}>
+            {paused ? <Play size={15} /> : <Pause size={15} />}
+          </button>}
           {isAuthenticated && user?.id && <NotificationsBell userId={Number(user.id)} userIdStr={user.id} />}
           <button type="button" className="lp-theme" onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
@@ -56,6 +62,7 @@ export function MinimalHeader() {
               <button className="lp-menu" aria-label="Open navigation"><Menu size={20} /></button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
+              {!reduced && <DropdownMenuItem onSelect={onToggleMotion}>{motionLabel}</DropdownMenuItem>}
               {homeLinks.map(([path, label]) => (
                 <DropdownMenuItem key={path} asChild><Link to={path}>{label}</Link></DropdownMenuItem>
               ))}

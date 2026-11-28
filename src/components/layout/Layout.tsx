@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { MinimalHeader } from './MinimalHeader';
 import { landingBrand } from '@/components/landing/brand';
@@ -14,14 +14,15 @@ export function Layout() {
   const location = useLocation();
   const onHome = isHome(location.pathname);
   const theme = useAppStore(state => state.theme);
+  const [paused, setPaused] = useState(false);
 
   if (onHome) {
     return (
       <div className="lp-shell" style={landingBrand(theme)}>
         <a className="lp-skip" href="#landing-main">Skip to content</a>
-        <MinimalHeader />
+        <MinimalHeader paused={paused} onToggleMotion={() => setPaused(value => !value)} />
         <main id="landing-main" tabIndex={-1}>
-          <Outlet />
+          <Outlet context={{ paused }} />
         </main>
       </div>
     );
