@@ -23,7 +23,6 @@ export function Layout() {
         <main id="landing-main" tabIndex={-1}>
           <Outlet />
         </main>
-        <MobileNav />
       </div>
     );
   }

@@ -8,7 +8,7 @@ export function landingBrand(theme: 'light' | 'dark'): CSSProperties {
     '--lp-display': '"Space Grotesk", Inter, system-ui, sans-serif',
     '--lp-body': 'Inter, system-ui, sans-serif',
     '--lp-mono': '"JetBrains Mono", ui-monospace, monospace',
-    '--lp-bg': 'color-mix(in srgb, hsl(var(--background)) 98%, hsl(var(--primary)))',
+    '--lp-bg': 'color-mix(in srgb, hsl(var(--background)) 97%, hsl(var(--accent)))',
     '--lp-panel': 'color-mix(in srgb, hsl(var(--card)) 96%, hsl(var(--primary)))',
     '--lp-ink': 'hsl(var(--foreground))',
     '--lp-muted': 'color-mix(in srgb, hsl(var(--muted-foreground)) 72%, var(--lp-ink))',
@@ -21,5 +21,8 @@ export function landingBrand(theme: 'light' | 'dark'): CSSProperties {
     '--lp-ocean': 'color-mix(in srgb, hsl(var(--primary-foreground)) 90%, var(--lp-mint))',
     '--lp-land': 'color-mix(in srgb, var(--lp-mint) 84%, hsl(var(--accent-foreground)))',
     '--lp-starlight': 'hsl(var(--accent-foreground))',
+    '--lp-nebula': 'color-mix(in srgb, var(--lp-violet) 62%, var(--lp-land))',
+    '--lp-haze': dark ? '.22' : '.12',
+    '--lp-header-height': 'clamp(62px, 7vw, 84px)',
   } as CSSProperties;
 }
