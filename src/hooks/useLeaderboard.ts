@@ -20,10 +20,10 @@ export interface LeaderboardEntry {
   startup: Startup;
 }
 
-const API_BASE_URL = 'http://localhost:3001/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 
 const fetchLeaderboard = async (): Promise<LeaderboardEntry[]> => {
-  const response = await fetch(`${API_BASE_URL}/leaderboard`);
+  const response = await fetch(`${API_BASE_URL}/api/leaderboard`);
   if (!response.ok) {
     throw new Error('Failed to fetch leaderboard');
   }
