@@ -1,0 +1,44 @@
+# Launchpad surfaces
+
+The landing and product pages share a palette and three font stacks. The palette is defined in `src/styles/brand-surface.css`, imported once by `src/index.css`. The landing's `brand.ts` maps its existing aliases onto these tokens. Its theme-specific highlights and canvas palette stay local to the landing.
+
+| Token | Use |
+| --- | --- |
+| `--brand-bg`, `--brand-panel` | Page and card surfaces, tinted from the background, card, accent and primary HSL channels |
+| `--brand-ink`, `--brand-muted` | Body text and secondary copy |
+| `--brand-mint`, `--brand-violet` | Decorative gradients, borders and progress |
+| `--brand-highlight` | Links, focus outlines and selected controls. The light theme deepens the mint for legibility |
+| `--brand-action`, `--brand-action-ink` | Filled primary actions and their text |
+| `--brand-line`, `--brand-rule` | Neutral dividers and softly accented edges |
+| `--brand-space`, `--brand-inset` | Fluid section gaps and panel padding |
+
+Use Space Grotesk (`--brand-display`) for headings and figures, Inter (`--brand-body`) for forms and prose, and JetBrains Mono (`--brand-mono`) for compact labels. The app loads these fonts once and each stack includes a system fallback.
+
+## Page composition
+
+Start a product page with `brand-page brand-backdrop brand-stack`. The backdrop supplies a static grid and two radial gradients. Use `brand-columns` for a body and sidebar, `brand-grid` for a card collection, and `brand-toolbar` for wrapping actions. Keep the existing route layout responsible for app navigation.
+
+```tsx
+import { GlowCard, GradientButton, PageHeader, SectionTitle } from '@/components/ui-brand';
+
+<div className="brand-page brand-backdrop brand-stack">
+  <PageHeader title={project.name} description={project.tagline} />
+  <GlowCard as="section">
+    <SectionTitle>Vision</SectionTitle>
+    <p className="brand-copy">{project.vision}</p>
+  </GlowCard>
+  <GradientButton type="submit" disabled={isLoading}>Save</GradientButton>
+</div>
+```
+
+| Component | Use |
+| --- | --- |
+| `PageHeader` | One page heading, with an optional description |
+| `GlowCard` | Padded glass panel. Use `as` for a section, article or aside |
+| `SectionTitle` | Section heading. Defaults to h2 and also supports h3 and h4 |
+| `StatTile` | Pair a Lucide icon, label and value. Use `highlight` to emphasize a figure |
+| `EmptyState` | Explain an empty result with an icon, title, optional description and optional action child |
+| `SkeletonCard` | Show a static placeholder with a visible, announced loading label |
+| `GradientButton` | Primary action. Accepts the existing button props, including `type`, `disabled` and `asChild` for links |
+
+For an existing element, use `brand-glass` for its panel, `brand-glow` for its edge, `brand-gradient` for display text, or `brand-focus` for a standalone focus ring. Page controls inherit the ring and field styling. Give portaled dialogs the `brand-dialog` class to opt them in. Keep decorative effects static on data-heavy screens. The reduced-motion rules cover descendants of both scopes.
