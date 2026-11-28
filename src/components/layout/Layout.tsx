@@ -48,10 +48,10 @@ export function Layout() {
         <AppSidebar />
       </div>
       <div className="md:pl-56 flex flex-col min-h-screen">
-        <div className="sticky top-0 z-30 bg-background/95 backdrop-blur border-b">
+        <div className="app-topbar sticky top-0 z-30 bg-background/95 backdrop-blur border-b">
           <SidebarTopBar />
         </div>
-        <main className="flex-1 p-4 md:p-6 pb-20 md:pb-6">
+        <main className="app-main flex-1 p-4 md:p-6 pb-20 md:pb-6">
           <Suspense fallback={<p role="status" className="p-4 text-muted-foreground">Loading page…</p>}>
             <Outlet />
           </Suspense>

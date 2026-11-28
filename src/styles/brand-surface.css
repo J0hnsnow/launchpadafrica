@@ -234,6 +234,49 @@
   .brand-auth-intro { border-bottom: 0; border-right: 1px solid var(--brand-line); }
   .brand-auth-intro .brand-icon { margin-bottom: 2.5rem; }
 }
+@media (max-width: 767px) {
+  .app-shell {
+    --app-gutter: clamp(.75rem, 3.5vw, 1rem);
+    --app-topbar-height: 3.5rem;
+    --app-nav-height: calc(4rem + env(safe-area-inset-bottom, 0px));
+    --brand-space: clamp(1.125rem, 5vw, 1.5rem);
+    --brand-inset: clamp(.875rem, 4vw, 1.125rem);
+  }
+  .app-shell .app-topbar { height: var(--app-topbar-height); border-bottom: 0; }
+  .app-shell .app-topbar header { padding-inline: var(--app-gutter); }
+  .app-shell .app-main {
+    min-width: 0;
+    padding: var(--app-gutter) var(--app-gutter) calc(var(--app-nav-height) + var(--app-gutter));
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+  }
+  .app-main > .container { padding-inline: 0; }
+  .app-main .brand-heading { font-size: clamp(2rem, 8.4vw, 2.7rem); line-height: 1.08; }
+  .app-main .brand-copy { font-size: 1rem; }
+  .app-main .brand-auth-intro::after { top: 100%; }
+  .app-main .brand-auth-intro .brand-icon { margin-bottom: .875rem; }
+  .app-main .brand-tabs [role="tab"] { font-size: .8125rem; line-height: 1.25; }
+
+  .app-shell .mobile-nav { height: var(--app-nav-height); border-width: 1px 0 0; }
+  .app-shell .mobile-nav > div { height: 100%; padding: 0 .25rem env(safe-area-inset-bottom, 0px); }
+  .app-shell .mobile-nav a { flex: 1 1 0; align-self: stretch; justify-content: center; gap: 0; padding: .125rem; }
+  .app-shell .mobile-nav span { font-size: .6875rem; }
+
+  /* Inline links need a box for their hit area; classed flex/grid links keep their layout. */
+  :where(.app-shell, .brand-dialog) a { display: inline-flex; align-items: center; }
+  :is(.app-shell, .brand-dialog, [data-radix-popper-content-wrapper])
+    :is(a[href], button, select, textarea, [role="option"], [role="menuitem"], input:not([type="checkbox"], [type="radio"], [type="hidden"])),
+  .app-shell label:has(input:is([type="checkbox"], [type="radio"])) {
+    min-height: 44px; min-width: 44px;
+  }
+  :is(.app-shell, .brand-dialog) :is(input:not([type="checkbox"], [type="radio"]), textarea, select) { font-size: 1rem; }
+  .app-shell .brand-auth-body input:has(+ button) { padding-right: 3rem; }
+  .app-shell .brand-auth-body input + button { right: 0; display: grid; place-items: center; }
+  .brand-dialog > button.absolute { top: .25rem; right: .25rem; display: grid; place-items: center; }
+  .brand-dialog:has(> button.absolute) h2 { padding-inline: 1.5rem; }
+  .app-shell .touch-none:has([role="slider"]) { min-height: 44px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:has(.brand-page) { scroll-behavior: auto; }
   :is(.brand-page, .brand-dialog) *, :is(.brand-page, .brand-dialog) *::before, :is(.brand-page, .brand-dialog) *::after {
