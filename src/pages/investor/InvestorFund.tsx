@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Coins, Wallet, AlertCircle } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { EmptyState, GlowCard, GradientButton, PageHeader } from '@/components/ui-brand';
 import { useAuthStore } from '@/store/auth-store';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -57,77 +57,73 @@ export default function InvestorFund() {
 
   if (!isAuthenticated) {
     return (
-      <div className="container py-6">
-        <div className="glass-card p-8 text-center max-w-md mx-auto">
-          <Wallet className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-          <h2 className="text-xl font-semibold mb-2">Connect to fund</h2>
-          <p className="text-muted-foreground text-sm">Log in and complete KYC to invest or donate.</p>
-        </div>
+      <div className="brand-page max-w-2xl">
+        <GlowCard>
+          <EmptyState icon={Wallet} title="Connect to fund" description="Log in and complete KYC to invest or donate." />
+        </GlowCard>
       </div>
     );
   }
 
   return (
-    <div className="container py-6">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Coins className="w-7 h-7 text-primary" />
-          Fund / Donate
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Invest or donate to projects. Funds go to the project wallet (crypto / Web3).
-        </p>
-      </div>
+    <div className="brand-page brand-stack max-w-3xl">
+      <PageHeader
+        title="Fund / Donate"
+        description="Invest or donate to projects. Funds go to the project wallet (crypto / Web3)."
+      />
 
-      <div className="max-w-md glass-card p-6 rounded-xl">
-        <form onSubmit={handleDonate} className="space-y-4">
+      <GlowCard>
+        <form onSubmit={handleDonate} className="space-y-5">
           {projectId && (
-            <p className="text-sm text-muted-foreground">
+            <p className="brand-inset brand-label">
               Project: {projectType} #{projectId}
             </p>
           )}
-          <div>
-            <Label htmlFor="amount">Amount</Label>
-            <Input
-              id="amount"
-              type="text"
-              inputMode="decimal"
-              placeholder="0.00"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              className="mt-1"
-            />
-          </div>
-          <div>
-            <Label htmlFor="currency">Currency</Label>
-            <select
-              id="currency"
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value)}
-              className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-            >
-              <option value="ETH">ETH</option>
-              <option value="USDC">USDC</option>
-              <option value="USDT">USDT</option>
-              <option value="MATIC">MATIC</option>
-            </select>
+          <div className="brand-pairs">
+            <div>
+              <Label htmlFor="amount">Amount</Label>
+              <Input
+                id="amount"
+                type="text"
+                inputMode="decimal"
+                placeholder="0.00"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                className="mt-2"
+              />
+            </div>
+            <div>
+              <Label htmlFor="currency">Currency</Label>
+              <select
+                id="currency"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                className="brand-choice mt-2 min-h-11 w-full"
+              >
+                <option value="ETH">ETH</option>
+                <option value="USDC">USDC</option>
+                <option value="USDT">USDT</option>
+                <option value="MATIC">MATIC</option>
+              </select>
+            </div>
           </div>
           {message && (
             <div
+              role="status"
               className={`flex items-center gap-2 p-3 rounded-lg text-sm ${
-                message.type === 'success' ? 'bg-success/15 text-success' : 'bg-destructive/15 text-destructive'
+                message.type === 'success' ? 'bg-success/15 text-success' : 'brand-error'
               }`}
             >
               {message.type === 'error' && <AlertCircle className="w-4 h-4 shrink-0" />}
               {message.text}
             </div>
           )}
-          <Button type="submit" className="w-full gap-2" disabled={loading}>
+          <GradientButton type="submit" className="w-full gap-2 sm:w-auto" disabled={loading}>
             <Coins className="w-4 h-4" />
             {loading ? 'Processing…' : 'Fund project'}
-          </Button>
+          </GradientButton>
         </form>
-      </div>
+      </GlowCard>
     </div>
   );
 }
