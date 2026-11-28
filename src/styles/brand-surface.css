@@ -14,6 +14,10 @@
   --brand-highlight: color-mix(in srgb, var(--brand-mint) 37%, var(--brand-ink));
   --brand-violet: color-mix(in srgb, hsl(var(--accent)) 70%, var(--brand-ink));
   --brand-rule: color-mix(in srgb, var(--brand-highlight) 32%, var(--brand-line));
+  --brand-card-edge: color-mix(in srgb, var(--brand-mint) 19%, var(--brand-line));
+  --brand-card-rim: inset 0 1px 0 hsl(var(--glow-primary) / .09);
+  --brand-card-shadow: 0 2px 5px hsl(var(--primary-foreground) / .13), 0 12px 28px -12px hsl(var(--primary-foreground) / .34), var(--brand-card-rim);
+  --brand-card-raised: 0 4px 8px hsl(var(--primary-foreground) / .16), 0 16px 32px -10px hsl(var(--primary-foreground) / .38), var(--brand-card-rim);
   --brand-space: clamp(1.25rem, 3vw, 2.75rem);
   --brand-inset: clamp(1rem, 2.2vw, 1.75rem);
 }
@@ -82,17 +86,35 @@
 .brand-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.6rem, 1.4vw, 1.1rem); }
 @media (min-width: 1100px) { .brand-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-.brand-glass {
-  border: 1px solid var(--brand-line);
+.brand-glass, .app-shell .glass-card {
+  border: 1px solid var(--brand-card-edge);
   border-radius: 15px;
-  background: radial-gradient(ellipse at top right, hsl(var(--glow-primary) / .045), transparent 58%),
-    color-mix(in srgb, var(--brand-panel) 95%, transparent);
+  background: radial-gradient(ellipse at top right, hsl(var(--glow-primary) / .055), transparent 58%),
+    color-mix(in srgb, var(--brand-panel) 90%, transparent);
   color: var(--brand-ink);
 }
-.brand-glow {
-  border-top-color: var(--brand-rule);
-  box-shadow: 0 10px 32px hsl(var(--foreground) / .035), inset 0 1px 0 hsl(var(--glow-primary) / .06);
+.app-shell .glass-card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
+.brand-glow, .brand-card-link > .brand-glass, .app-shell .glass-card {
+  border-top-color: var(--brand-rule);
+  box-shadow: var(--brand-card-shadow);
+}
+
+/* Leave form controls, tables and nested card groups anchored while in use. */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-float:not(:has(input, textarea, select, form, table, .brand-card-link, .brand-float)),
+  .brand-card-link > .brand-glass, .app-shell a.glass-card {
+    transition: translate 160ms ease-out, box-shadow 160ms ease-out;
+    &:focus-within { translate: 0 -2px; box-shadow: var(--brand-card-raised); }
+    @media (hover: hover) {
+      &:hover { translate: 0 -2px; box-shadow: var(--brand-card-raised); }
+    }
+  }
+  .brand-card-link:focus-visible > .brand-glass { translate: 0 -2px; box-shadow: var(--brand-card-raised); }
+}
+.app-shell :is(.skeleton-glow, .animate-pulse) { animation: none; }
 .brand-card { min-width: 0; padding: var(--brand-inset); }
 .brand-artwork {
   position: relative;
@@ -153,7 +175,6 @@
 .brand-page .brand-link { color: var(--brand-highlight); font-weight: 600; text-underline-offset: .2em; }
 .brand-link:hover { text-decoration: underline; }
 .brand-card-link { display: block; height: 100%; border-radius: 15px; }
-.brand-card-link:is(:hover, :focus-visible) > .brand-glass { border-color: var(--brand-highlight); }
 .brand-focus:focus-visible, :is(.brand-page, .brand-dialog) :is(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 3px solid var(--brand-highlight); outline-offset: 3px;
 }

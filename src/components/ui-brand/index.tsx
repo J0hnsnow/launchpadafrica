@@ -21,7 +21,7 @@ export function PageHeader({ title, description, className }: PageHeaderProps) {
 type GlowCardProps = ComponentPropsWithoutRef<'div'> & { as?: 'div' | 'section' | 'article' | 'aside' };
 
 export function GlowCard({ as: Tag = 'div', className, ...props }: GlowCardProps) {
-  return <Tag className={cn('brand-card brand-glass brand-glow', className)} {...props} />;
+  return <Tag className={cn('brand-card brand-glass brand-glow brand-float', className)} {...props} />;
 }
 
 type SectionTitleProps = ComponentPropsWithoutRef<'h2'> & { as?: 'h2' | 'h3' | 'h4' };
