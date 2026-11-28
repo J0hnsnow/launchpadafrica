@@ -1,7 +1,7 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { MinimalHeader } from './MinimalHeader';
-import { landingBrand } from '@/components/landing/brand';
+import { AMBIENT_ENABLED, landingBrand } from '@/components/landing/brand';
 import { useAppStore } from '@/store/app-store';
 import '@/components/landing/landing.css';
 import { AppSidebar } from './AppSidebar';
@@ -11,16 +11,64 @@ import { MobileNav } from './MobileNav';
 const isHome = (path: string) => path === '/' || path === '';
 
 function AmbientSky({ theme }: { theme: Parameters<typeof landingBrand>[0] }) {
-  const [hidden, setHidden] = useState(() => document.hidden);
+  const skyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const syncVisibility = () => setHidden(document.hidden);
-    document.addEventListener('visibilitychange', syncVisibility);
-    syncVisibility();
-    return () => document.removeEventListener('visibilitychange', syncVisibility);
+    const sky = skyRef.current;
+    if (!sky) return;
+
+    const motion = window.matchMedia(
+      '(min-width: 768px) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse))',
+    );
+    let frame: number | null = null;
+    let x = 0;
+    let y = 0;
+
+    const paintCursor = () => {
+      frame = null;
+      sky.style.setProperty('--mx', `${x}px`);
+      sky.style.setProperty('--my', `${y}px`);
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      x = event.clientX;
+      y = event.clientY;
+      if (frame === null) frame = requestAnimationFrame(paintCursor);
+    };
+    const stopTracking = () => {
+      window.removeEventListener('pointermove', onPointerMove);
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+    };
+    const syncMotion = () => {
+      sky.dataset.paused = String(document.hidden);
+      sky.toggleAttribute('data-motion', motion.matches);
+      if (motion.matches && !document.hidden) {
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+      } else {
+        stopTracking();
+      }
+    };
+    syncMotion();
+    motion.addEventListener('change', syncMotion);
+    document.addEventListener('visibilitychange', syncMotion);
+    return () => {
+      stopTracking();
+      motion.removeEventListener('change', syncMotion);
+      document.removeEventListener('visibilitychange', syncMotion);
+    };
   }, []);
 
-  return <div aria-hidden="true" className="app-atmosphere" data-paused={hidden} style={landingBrand(theme)} />;
+  if (!AMBIENT_ENABLED) return null;
+
+  return (
+    <div ref={skyRef} aria-hidden="true" className="app-atmosphere" style={landingBrand(theme)}>
+      <span className="app-sky-cursor" />
+      <span className="app-dust app-dust-far" />
+      <span className="app-dust app-dust-mid" />
+      <span className="app-dust app-dust-near" />
+    </div>
+  );
 }
 
 export function Layout() {

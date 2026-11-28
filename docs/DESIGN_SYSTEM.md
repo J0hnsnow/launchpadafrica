@@ -16,7 +16,7 @@ Use Space Grotesk (`--brand-display`) for headings and figures, Inter (`--brand-
 
 ## Page composition
 
-Start a product page with `brand-page brand-stack`. `Layout` supplies a single fixed star field and grid behind all product pages. Only the two soft glows drift on desktop. They pause in hidden tabs and stay static on mobile and with reduced motion. Use `brand-columns` for a body and sidebar, `brand-grid` for a card collection, and `brand-toolbar` for wrapping actions. Keep the existing route layout responsible for app navigation.
+Start a product page with `brand-page brand-stack`. `Layout` supplies a single fixed sky behind all product pages. Three star fields and two soft glows drift over a faint grid. On desktops with a fine pointer, the cursor lights the sky and shifts the stars at different depths. Motion pauses in hidden tabs and stays static on touch devices, below 768px and with reduced motion. Set `AMBIENT_ENABLED` in `src/components/landing/brand.ts` to disable the product sky. Use `brand-columns` for a body and sidebar, `brand-grid` for a card collection, and `brand-toolbar` for wrapping actions. Keep the existing route layout responsible for app navigation.
 
 ```tsx
 import { GlowCard, GradientButton, PageHeader, SectionTitle } from '@/components/ui-brand';

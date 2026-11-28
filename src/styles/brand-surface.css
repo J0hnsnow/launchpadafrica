@@ -45,8 +45,6 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(1px 1px at 18px 49px, color-mix(in srgb, var(--lp-highlight) 17%, transparent) 60%, transparent) 0 0 / 153px 139px,
-    radial-gradient(1px 1px at 58px 37px, color-mix(in srgb, var(--lp-violet) 20%, transparent) 55%, transparent) 0 0 / 211px 177px,
     linear-gradient(hsl(var(--foreground) / .032) 1px, transparent 1px) 0 0 / 48px 48px,
     linear-gradient(90deg, hsl(var(--foreground) / .032) 1px, transparent 1px) 0 0 / 48px 48px,
     var(--lp-bg);
@@ -65,12 +63,65 @@
   top: 10%; right: -24%;
   background: radial-gradient(ellipse, color-mix(in srgb, var(--lp-violet) 13%, transparent), transparent 70%);
 }
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .app-atmosphere::before { animation: atmosphere-drift 90s ease-in-out infinite alternate; }
-  .app-atmosphere::after { animation: atmosphere-drift 118s ease-in-out infinite alternate-reverse; }
-  .app-atmosphere[data-paused=true]::before, .app-atmosphere[data-paused=true]::after { animation-play-state: paused; }
+.app-dust { position: absolute; inset: -26px; }
+.app-dust-far {
+  --depth: .004;
+  --drift: 12px, -7px;
+  --period: 156s;
+  color: color-mix(in srgb, var(--lp-ink) 29%, transparent);
+  background-image:
+    radial-gradient(circle at 9% 27%, currentColor .5px, transparent 1px),
+    radial-gradient(circle at 43% 88%, currentColor .6px, transparent 1px),
+    radial-gradient(circle at 67% 11%, currentColor .45px, transparent .95px),
+    radial-gradient(circle at 86% 58%, currentColor .55px, transparent 1px);
+  background-size: 157px 131px;
+}
+.app-dust-mid {
+  --depth: .009;
+  --drift: -14px, 10px;
+  --period: 121s;
+  color: color-mix(in srgb, var(--lp-violet) 45%, transparent);
+  background-image:
+    radial-gradient(circle at 13% 65%, currentColor .7px, transparent 1.4px),
+    radial-gradient(circle at 72% 33%, currentColor .9px, transparent 1.5px),
+    radial-gradient(circle at 75% 36%, currentColor .5px, transparent 1px);
+  background-size: 263px 217px;
+}
+.app-dust-near {
+  --depth: .015;
+  --drift: 16px, 14px;
+  --period: 99s;
+  color: color-mix(in srgb, var(--lp-highlight) 62%, transparent);
+  background-image:
+    radial-gradient(circle at 24% 18%, currentColor 1px, transparent 1.8px),
+    radial-gradient(circle at 83% 79%, currentColor .8px, transparent 1.6px);
+  background-size: 359px 277px;
+}
+.app-sky-cursor { display: none; }
+.app-atmosphere[data-motion] .app-sky-cursor {
+  display: block;
+  position: absolute;
+  width: 34rem;
+  height: 28rem;
+  background:
+    radial-gradient(ellipse at 42% 45%, hsl(var(--glow-primary) / .16), transparent 61%),
+    radial-gradient(ellipse at 64% 57%, hsl(var(--glow-accent) / .12), transparent 55%);
+  transform: translate(calc(var(--mx, -100vw) - 50%), calc(var(--my, -100vh) - 50%));
+}
+.app-atmosphere[data-motion]::before { animation: atmosphere-drift 90s ease-in-out infinite alternate; }
+.app-atmosphere[data-motion]::after { animation: atmosphere-drift 118s ease-in-out infinite alternate-reverse; }
+.app-atmosphere[data-motion] .app-dust {
+  /* Independent transforms let the pointer offset the drifting star texture. */
+  translate: clamp(-9px, calc((var(--mx, 50vw) - 50vw) * var(--depth)), 9px)
+             clamp(-9px, calc((var(--my, 50vh) - 50vh) * var(--depth)), 9px);
+  animation: dust-drift var(--period) ease-in-out infinite alternate;
+}
+.app-atmosphere[data-paused=true]::before, .app-atmosphere[data-paused=true]::after,
+.app-atmosphere[data-paused=true] .app-dust {
+  animation-play-state: paused;
 }
 @keyframes atmosphere-drift { to { transform: translate(6%, 7%); } }
+@keyframes dust-drift { from { transform: translate(0); } to { transform: translate(var(--drift)); } }
 
 .app-shell .text-muted-foreground { color: var(--brand-muted); }
 .app-shell :is(a, p, span).text-primary { color: var(--brand-highlight); }

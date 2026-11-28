@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
 
+export const AMBIENT_ENABLED = true;
+
 // The landing identity inherits the app's HSL tokens. These aliases are also
 // sampled by the canvas so the DOM, poster and WebGL share a single palette.
 export function landingBrand(theme: 'light' | 'dark'): CSSProperties {
