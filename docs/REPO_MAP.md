@@ -1,0 +1,157 @@
+﻿# REPO MAP (generated 2026-11-28 14:52; do not edit)
+branch: chore/agent-docs
+## Pages
+- src\pages\investor\InvestorExplore.tsx
+- src\pages\investor\InvestorFund.tsx
+- src\pages\investor\MyInvestments.tsx
+- src\pages\investor\ProjectWallets.tsx
+- src\pages\About.tsx
+- src\pages\Community.tsx
+- src\pages\Dashboard.tsx
+- src\pages\HackathonDetail.tsx
+- src\pages\Hackathons.tsx
+- src\pages\HackathonSubmit.tsx
+- src\pages\Index.tsx
+- src\pages\Landing.tsx
+- src\pages\LaunchPad.tsx
+- src\pages\Login.tsx
+- src\pages\MyHackathon.tsx
+- src\pages\NotFound.tsx
+- src\pages\Profile.tsx
+- src\pages\ProjectDetail.tsx
+- src\pages\Signup.tsx
+- src\pages\StartupDetail.tsx
+- src\pages\StartupSubmission.tsx
+## UI routes
+- <Route path="/" element={<Landing />} />
+- <Route path="/login" element={<Login />} />
+- <Route path="/signup" element={<Signup />} />
+- <Route path="/dashboard" element={<Dashboard />} />
+- <Route path="/launchpad" element={<LaunchPad />} />
+- <Route path="/project/:id" element={<ProjectDetail />} />
+- <Route path="/hackathons" element={<Hackathons />} />
+- <Route path="/my-hackathon" element={<MyHackathon />} />
+- <Route path="/hackathon/create" element={<CreateHackathon />} />
+- <Route path="/hackathon/:id" element={<HackathonDetail />} />
+- <Route path="/hackathon/:id/submit" element={<HackathonSubmit />} />
+- <Route path="/hackathon/:id/manage" element={<HackathonManage />} />
+- <Route path="/hackathon/:id/scoreboard" element={<HackathonScoreboard />} />
+- <Route path="/profile" element={<Profile />} />
+- <Route path="/community" element={<Community />} />
+- <Route path="/about" element={<About />} />
+- <Route path="/investor/explore" element={<InvestorExplore />} />
+- <Route path="/investor/fund" element={<InvestorFund />} />
+- <Route path="/investor/my-investments" element={<MyInvestments />} />
+- <Route path="/investor/wallets" element={<ProjectWallets />} />
+- <Route path="/submit" element={<StartupSubmission />} />
+- <Route path="/startup/:id" element={<StartupDetail />} />
+- <Route path="*" element={<NotFound />} />
+## server.js imports (shows which route files are actually mounted)
+- import http from 'http';
+- import fs from 'fs';
+- import express from 'express';
+- import cors from 'cors';
+- import path from 'path';
+- import { fileURLToPath } from 'url';
+- import dotenv from 'dotenv';
+- import { dbService } from './src/lib/db-service.js';
+- const { registerHackathonRoutes } = await import('./src/server/hackathon-routes.ts');
+- const { registerCommunityRoutes } = await import('./src/server/community-routes.ts');
+- const { setupSocketServer } = await import('./src/server/socket-server.ts');
+## Unmounted files in src/server (dead code)
+- api.ts
+- minimal-api.ts
+- simple-api.ts
+## API endpoints (live only)
+- server.js:44 app.get('/api/health', async (req, res) => {
+- server.js:66 app.get('/api/startups', async (req, res) => {
+- server.js:89 app.get('/api/startups/category/:category', async (req, res) => {
+- server.js:107 app.get('/api/startups/:id', async (req, res) => {
+- server.js:128 app.post('/api/startups', async (req, res) => {
+- server.js:154 app.get('/api/leaderboard', async (req, res) => {
+- server.js:183 app.get('/api/users/by-email', async (req, res) => {
+- server.js:204 app.post('/api/users', async (req, res) => {
+- server.js:225 app.patch('/api/users/:id', async (req, res) => {
+- server.js:243 app.get('/api/investor/project-wallets', async (req, res) => {
+- server.js:253 app.post('/api/investor/invest', async (req, res) => {
+- server.js:273 app.get('/api/investor/my-investments', async (req, res) => {
+- server.js:299 app.post('/api/upload', (req, res) => {
+- server.js:326 app.get('/{*path}', (req, res) => {
+- community-routes.ts:30 app.get('/api/notifications', async (req, res) => {
+- community-routes.ts:56 app.put('/api/notifications/:id/read', async (req, res) => {
+- community-routes.ts:72 app.put('/api/notifications/read-all', async (req, res) => {
+- community-routes.ts:88 app.get('/api/community/rooms', async (req, res) => {
+- community-routes.ts:112 app.get('/api/community/rooms/:id', async (req, res) => {
+- community-routes.ts:135 app.post('/api/community/rooms', async (req, res) => {
+- community-routes.ts:161 app.post('/api/community/rooms/hackathon', async (req, res) => {
+- community-routes.ts:185 app.post('/api/community/rooms/:id/join', async (req, res) => {
+- community-routes.ts:200 app.post('/api/community/rooms/:id/leave', async (req, res) => {
+- community-routes.ts:215 app.get('/api/community/rooms/:id/members', async (req, res) => {
+- community-routes.ts:225 app.get('/api/community/rooms/:id/messages', async (req, res) => {
+- community-routes.ts:244 app.post('/api/community/rooms/:id/messages', async (req, res) => {
+- hackathon-routes.ts:37 app.get('/api/hackathons', async (req, res) => {
+- hackathon-routes.ts:47 app.get('/api/hackathons/:id', async (req, res) => {
+- hackathon-routes.ts:61 app.post('/api/hackathons', async (req, res) => {
+- hackathon-routes.ts:117 app.put('/api/hackathons/:id', async (req, res) => {
+- hackathon-routes.ts:148 app.post('/api/hackathons/:id/invitations', async (req, res) => {
+- hackathon-routes.ts:196 app.put('/api/hackathons/:id/invitations/:invitationId/respond', async (req, res) => {
+- hackathon-routes.ts:244 app.get('/api/invitations/me', async (req, res) => {
+- hackathon-routes.ts:273 app.get('/api/hackathons/:id/participants/me', async (req, res) => {
+- hackathon-routes.ts:307 app.post('/api/hackathons/:id/participants', async (req, res) => {
+- hackathon-routes.ts:344 app.put('/api/hackathons/:id/participants/:participantId', async (req, res) => {
+- hackathon-routes.ts:379 app.post('/api/hackathons/:id/judges', async (req, res) => {
+- hackathon-routes.ts:404 app.put('/api/hackathons/:id/awards/:awardId/winner', async (req, res) => {
+- hackathon-routes.ts:419 app.post('/api/hackathons/:id/scores', async (req, res) => {
+- hackathon-routes.ts:445 app.get('/api/hackathons/:id/scoreboard', async (req, res) => {
+- hackathon-routes.ts:455 app.post('/api/hackathons/:id/finalize-winners', async (req, res) => {
+## Auth + event coverage (reference counts per server file)
+- pattern [verifyToken|requireAuth|requireRole|authenticate]
+- pattern [logEvent]
+## Files importing mock-data
+- src\modules\hackathon\services\hackathon-store.ts
+- src\store\app-store.ts
+## Money / crypto / infra signals (number of files mentioning each)
+- mpesa: 0
+- daraja: 0
+- cardano: 1
+- metamask: 2
+- ethers: 0
+- escrow: 0
+- wallet: 15
+- stripe: 0
+- jsonwebtoken: 0
+- bcrypt: 0
+- node-cron: 0
+- nodemailer: 0
+## package.json (relevant dependencies)
+- "express": "^5.1.0",
+- "lucide-react": "^0.462.0",
+- "zod": "^3.25.76",
+## DB (local) exact row counts
+- public.community_messages | 6
+- public.community_room_members | 5
+- public.community_rooms | 5
+- public.hackathon_awards | 9
+- public.hackathon_criteria | 12
+- public.hackathon_invitations | 2
+- public.hackathon_judges | 0
+- public.hackathon_participants | 0
+- public.hackathon_scores | 0
+- public.hackathon_winners | 0
+- public.hackathons | 3
+- public.investments | 1
+- public.leaderboard | 5
+- public.notifications | 0
+- public.project_wallets | 1
+- public.startup_support | 4
+- public.startups | 7
+- public.team_members | 0
+- public.user_activities | 0
+- public.user_interactions | 0
+- public.users | 3
+## DB key table columns
+- hackathon_participants: id, hackathon_id, user_id, project_id, project_name, team_name, status, invited_via, registered_at, submitted_at, pitch_text, repo_url, demo_url, attachment_url
+- investments: id, investor_id, project_wallet_id, amount, currency, tx_hash, status, created_at
+- project_wallets: id, entity_type, entity_id, wallet_address, network, balance_raw, created_at, updated_at
+- startups: id, name, tagline, description, category, stage, founded_date, users, growth, status, founder_name, founder_email, founder_bio, team_size, problem, solution, target_market, business_model, revenue, funding, website, email, twitter, linkedin, github, milestones, challenges, vision, admin_feedback, reviewed_at, reviewed_by, created_at, updated_at, created_by
+- users: id, name, email, avatar_url, bio, role, preferences, created_at, updated_at, verification_level, wallet_address

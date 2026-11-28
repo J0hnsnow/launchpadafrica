@@ -5,7 +5,8 @@ $root = (Get-Location).Path + '\'
 $o = New-Object System.Collections.Generic.List[string]
 $src = @(Get-ChildItem src -Recurse -Include *.ts,*.tsx -File)
 $all = $src + @(Get-Item server.js)
-$srv = @(Get-Item server.js) + @(Get-ChildItem src\server -Filter *.ts -File -ErrorAction SilentlyContinue)
+$mounted = @(Select-String -Path server.js -Pattern "src/server/([\w-]+)\.ts" -AllMatches | ForEach-Object { $_.Matches } | ForEach-Object { $_.Groups[1].Value + ".ts" })
+$srv = @(Get-Item server.js) + @(Get-ChildItem src\server -Filter *.ts -File -ErrorAction SilentlyContinue | Where-Object { $mounted -contains $_.Name })
 
 $o.Add("# REPO MAP (generated $(Get-Date -Format 'yyyy-MM-dd HH:mm'); do not edit)")
 $o.Add("branch: $(git branch --show-current)")
@@ -17,9 +18,11 @@ $o.Add("## UI routes")
 Select-String -Path src\App.tsx -Pattern 'path=' | ForEach-Object { $o.Add("- " + $_.Line.Trim()) }
 
 $o.Add("## server.js imports (shows which route files are actually mounted)")
-Select-String -Path server.js -Pattern "^\s*(import|const .*require)\b" | ForEach-Object { $o.Add("- " + $_.Line.Trim()) }
+Select-String -Path server.js -Pattern "^\s*(import|const .*require|const .*await import)\b" | ForEach-Object { $o.Add("- " + $_.Line.Trim()) }
 
-$o.Add("## API endpoints")
+$o.Add("## Unmounted files in src/server (dead code)")
+Get-ChildItem src\server -Filter *.ts -File | Where-Object { $mounted -notcontains $_.Name } | ForEach-Object { $o.Add("- " + $_.Name) }
+$o.Add("## API endpoints (live only)")
 $srv | Select-String -Pattern "(app|router)\.(get|post|put|patch|delete)\(" | ForEach-Object { $o.Add("- $($_.Filename):$($_.LineNumber) " + $_.Line.Trim()) }
 
 $o.Add("## Auth + event coverage (reference counts per server file)")
@@ -50,3 +53,4 @@ if ($env:PGPASSWORD) {
 
 $o | Out-File docs\REPO_MAP.md -Encoding utf8
 "wrote docs\REPO_MAP.md ($($o.Count) lines)"
+
