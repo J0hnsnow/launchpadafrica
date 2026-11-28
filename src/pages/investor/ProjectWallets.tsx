@@ -1,6 +1,8 @@
 import { Wallet, Copy } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 
+import { EmptyState, GlowCard, PageHeader, SectionTitle, SkeletonCard } from '@/components/ui-brand';
+
 const API_BASE = '';
 
 export default function ProjectWallets() {
@@ -18,51 +20,38 @@ export default function ProjectWallets() {
   };
 
   return (
-    <div className="container py-6">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Wallet className="w-7 h-7 text-primary" />
-          Project Wallets
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          Wallets where project funds are deposited. Investors and donors send crypto here.
-        </p>
-      </div>
-
+    <div className="brand-page brand-stack">
+      <PageHeader
+        title="Project Wallets"
+        description="Wallets where project funds are deposited. Investors and donors send crypto here."
+      />
       {isLoading ? (
-        <div className="space-y-3">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="h-24 rounded-xl bg-muted/50 animate-pulse" />
-          ))}
-        </div>
+        <SkeletonCard label="Loading wallets…" />
       ) : wallets.length === 0 ? (
-        <div className="glass-card p-8 text-center">
-          <Wallet className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-          <p className="text-muted-foreground">No project wallets yet.</p>
-          <p className="text-sm mt-1">Wallets are created when projects are set up for funding.</p>
-        </div>
+        <GlowCard>
+          <EmptyState icon={Wallet} title="No project wallets yet." description="Wallets are created when projects are set up for funding." />
+        </GlowCard>
       ) : (
-        <div className="space-y-4">
+        <div className="brand-pairs">
           {wallets.map((w: { id: number; entity_type: string; entity_id: string; wallet_address: string; network: string }) => (
-            <div key={w.id} className="glass-card p-5 rounded-xl border border-border">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className="font-medium">
-                  {w.entity_type} #{w.entity_id}
-                </span>
-                <span className="text-xs text-muted-foreground">{w.network}</span>
+            <GlowCard key={w.id} as="article" className="flex flex-col gap-4">
+              <div className="brand-toolbar">
+                <SectionTitle>{w.entity_type} #{w.entity_id}</SectionTitle>
+                <span className="brand-label">{w.network}</span>
               </div>
-              <div className="flex items-center gap-2 font-mono text-sm bg-muted/50 px-3 py-2 rounded-lg truncate">
-                <span className="truncate">{w.wallet_address}</span>
+              <div className="brand-inset mt-auto flex items-center gap-2">
+                <code className="min-w-0 flex-1 break-all text-sm leading-relaxed">{w.wallet_address}</code>
                 <button
                   type="button"
                   onClick={() => copyAddress(w.wallet_address)}
-                  className="shrink-0 p-1 rounded hover:bg-muted"
+                  className="brand-choice brand-focus grid h-11 w-11 shrink-0 place-content-center"
                   title="Copy"
+                  aria-label={`Copy wallet address for ${w.entity_type} #${w.entity_id}`}
                 >
-                  <Copy className="w-4 h-4" />
+                  <Copy className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-            </div>
+            </GlowCard>
           ))}
         </div>
       )}
