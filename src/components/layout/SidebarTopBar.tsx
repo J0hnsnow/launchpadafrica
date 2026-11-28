@@ -10,7 +10,7 @@ export function SidebarTopBar() {
   const { theme, toggleTheme } = useAppStore();
 
   return (
-    <header className="h-14 border-b bg-background/95 flex items-center justify-between px-4 shrink-0">
+    <header className="h-full flex items-center justify-between px-4 shrink-0">
       <Link to="/" className="flex items-center gap-2">
         <Rocket className="w-5 h-5 text-primary" />
         <span className="font-semibold text-sm">LaunchPad</span>

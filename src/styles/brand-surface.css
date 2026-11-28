@@ -37,7 +37,15 @@
   font-family: var(--brand-body);
 }
 /* The layout owns the sky so route changes and scrolling keep the same horizon. */
-.app-shell { isolation: isolate; background: var(--brand-bg); }
+.app-shell {
+  --brand-muted: color-mix(in srgb, hsl(var(--muted-foreground)) 54%, var(--brand-ink));
+  isolation: isolate;
+  background: var(--brand-bg);
+}
+.app-topbar {
+  border-bottom: 1px solid var(--brand-card-edge);
+  background: color-mix(in srgb, var(--brand-bg) 82%, transparent);
+}
 .app-atmosphere {
   position: fixed;
   inset: 0;
@@ -141,14 +149,14 @@
   border: 1px solid var(--brand-card-edge);
   border-radius: 15px;
   background: radial-gradient(ellipse at top right, hsl(var(--glow-primary) / .055), transparent 58%),
-    color-mix(in srgb, var(--brand-panel) 90%, transparent);
+    color-mix(in srgb, var(--brand-panel) 80%, transparent);
   color: var(--brand-ink);
 }
 .app-shell .glass-card {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-.brand-glow, .brand-card-link > .brand-glass, .app-shell .glass-card {
+.brand-glow, .brand-glass, .app-shell .glass-card {
   border-top-color: var(--brand-rule);
   box-shadow: var(--brand-card-shadow);
 }
@@ -297,7 +305,7 @@
     --brand-space: clamp(1.125rem, 5vw, 1.5rem);
     --brand-inset: clamp(.875rem, 4vw, 1.125rem);
   }
-  .app-shell .app-topbar { height: var(--app-topbar-height); border-bottom: 0; }
+  .app-shell .app-topbar { height: var(--app-topbar-height); }
   .app-shell .app-topbar header { padding-inline: var(--app-gutter); }
   .app-shell .app-main {
     min-width: 0;
