@@ -1,0 +1,18 @@
+.community-page {
+  width: min(100%, 82rem);
+  margin-inline: auto;
+  height: min(44rem, calc(100vh - 7rem));
+  height: min(44rem, calc(100dvh - 7rem));
+  overflow-wrap: anywhere;
+}
+
+.community-page :focus-visible { outline: 2px solid var(--brand-highlight); outline-offset: -2px; }
+
+@media (max-width: 767px) {
+  .community-page {
+    --chat-insets: calc(var(--app-topbar-height) + var(--app-nav-height) + 2 * var(--app-gutter) + var(--community-keyboard-inset, 0px));
+    height: calc(100vh - var(--chat-insets));
+    height: calc(100dvh - var(--chat-insets));
+  }
+  .app-shell:has(.community-page) .mobile-nav { bottom: var(--community-keyboard-inset, 0px); }
+}
