@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { ArrowLeft, MessageCircle, Hash, Trophy, Users, Send, Loader2 } from 'lucide-react';
 import { useAuthStore } from '@/store/auth-store';
 import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/ui-brand';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import {
@@ -116,11 +117,12 @@ export function CommunityView() {
 
   return (
     <section aria-labelledby="community-title" className="brand-glass brand-glow flex h-full min-h-0 flex-col overflow-hidden">
-      <header className="flex shrink-0 items-center gap-2 border-b px-4 py-3">
+      <header className="relative isolate flex shrink-0 items-center gap-2 overflow-hidden border-b px-4 py-3">
+        <span aria-hidden="true" className="brand-artwork pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/3 [mask-image:linear-gradient(to_right,transparent,black)]" />
         <MessageCircle className="brand-highlight h-5 w-5" aria-hidden="true" />
-        <h1 id="community-title" className="brand-section-title">Community</h1>
+        <h1 id="community-title" className="brand-section-title brand-gradient">Community</h1>
         {connected && (
-          <span className="brand-highlight ml-auto flex items-center gap-1.5 text-xs">
+          <span className="brand-highlight ml-auto flex items-center gap-1.5 rounded-full border border-current bg-background px-2.5 py-0.5 font-mono text-xs">
             <span className="h-2 w-2 rounded-full bg-current" />
             Live
           </span>
@@ -197,7 +199,7 @@ export function CommunityView() {
                   <ArrowLeft className="h-5 w-5" />
                 </Button>
                 <div className="min-w-0">
-                  <h2 className="truncate font-medium">{selectedRoom.name}</h2>
+                  <h2 className="truncate text-lg font-semibold leading-tight">{selectedRoom.name}</h2>
                   {selectedRoom.description && (
                     <p className="truncate text-xs text-muted-foreground">{selectedRoom.description}</p>
                   )}
@@ -225,15 +227,15 @@ export function CommunityView() {
                           m.userId === userId ? 'ml-auto items-end' : 'items-start'
                         )}
                       >
-                        <span className="text-xs text-muted-foreground">
+                        <span className="brand-muted mb-1 text-xs font-medium">
                           {m.userName || m.userId}
                         </span>
                         <div
                           className={cn(
-                            'max-w-full whitespace-pre-wrap rounded-xl px-3 py-2 text-sm',
+                            'max-w-full whitespace-pre-wrap rounded-xl border px-3 py-2 text-sm leading-relaxed',
                             m.userId === userId
-                              ? 'rounded-br-sm bg-primary/15 text-foreground'
-                              : 'rounded-bl-sm bg-muted'
+                              ? 'rounded-br-sm border-primary/30 bg-primary/10 text-foreground'
+                              : 'rounded-bl-sm border-border bg-muted'
                           )}
                         >
                           {m.content}
@@ -243,7 +245,7 @@ export function CommunityView() {
                   </div>
                 )}
               </div>
-              <div className="flex shrink-0 gap-2 border-t p-2 sm:p-3">
+              <div className="flex shrink-0 gap-2 border-t bg-background/60 p-2 sm:p-3">
                 <Input
                   aria-label="Message"
                   placeholder="Type a message…"
@@ -255,7 +257,7 @@ export function CommunityView() {
                       handleSend();
                     }
                   }}
-                  className="min-w-0 flex-1"
+                  className="min-w-0 flex-1 rounded-xl"
                   disabled={sending}
                 />
                 <Button
@@ -263,7 +265,7 @@ export function CommunityView() {
                   aria-label="Send message"
                   onClick={handleSend}
                   disabled={!input.trim() || sending}
-                  className="shrink-0"
+                  className="brand-focus shrink-0 rounded-xl"
                 >
                   {sending ? (
                     <Loader2 className="w-4 h-4 motion-safe:animate-spin" />
@@ -275,10 +277,7 @@ export function CommunityView() {
             </>
           ) : (
             <div className="flex-1 flex items-center justify-center text-muted-foreground">
-              <div className="text-center">
-                <MessageCircle className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                <p>Select a room to start chatting</p>
-              </div>
+              <EmptyState icon={MessageCircle} title="Select a room to start chatting" />
             </div>
           )}
         </div>
