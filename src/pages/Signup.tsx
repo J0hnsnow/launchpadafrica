@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Mail, Lock, Eye, EyeOff, Rocket, Loader2, User, Building, Upload, TrendingUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { GradientButton, GlowCard, PageHeader } from '@/components/ui-brand';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuthStore } from '@/store/auth-store';
 import { useToast } from '@/hooks/use-toast';
 import type { UserRole } from '@/lib/types';
-import { cn } from '@/lib/utils';
 
 export default function Signup() {
   const [searchParams] = useSearchParams();
@@ -52,41 +50,26 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md"
-      >
-        <div className="glass-card p-8">
-          {/* Header */}
-          <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 text-primary mb-4">
-              <Rocket className="w-7 h-7" />
-            </div>
-            <h1 className="text-2xl font-bold mb-2">Join Launch Pad</h1>
-            <p className="text-muted-foreground text-sm">
-              Choose how you want to join, then create your account.
-            </p>
-          </div>
-
+    <div className="brand-page brand-backdrop brand-auth">
+      <GlowCard className="brand-auth-layout">
+        <div className="brand-auth-intro">
+          <span className="brand-icon" aria-hidden="true"><Rocket size={23} /></span>
+          <PageHeader
+            title="Join Launch Pad"
+            description="Choose how you want to join, then create your account."
+          />
+        </div>
+        <div className="brand-auth-body">
           {/* Role toggle: Builder vs Investor */}
-          <div className="grid grid-cols-2 gap-4 mb-6">
+          <div className="grid grid-cols-2 gap-2 mb-4">
             <button
               type="button"
               onClick={() => setRole('builder')}
-              className={cn(
-                'p-4 rounded-xl border-2 transition-all text-left',
-                role === 'builder'
-                  ? 'border-primary bg-primary/10'
-                  : 'border-border hover:border-primary/50'
-              )}
+              aria-pressed={role === 'builder'}
+              className="brand-choice"
             >
               <User
-                className={cn(
-                  'w-6 h-6 mb-2',
-                  role === 'builder' ? 'text-primary' : 'text-muted-foreground'
-                )}
+                className="w-5 h-5 mb-2"
               />
               <div className="font-medium">Builder</div>
               <div className="text-xs text-muted-foreground">Upload startups</div>
@@ -94,18 +77,11 @@ export default function Signup() {
             <button
               type="button"
               onClick={() => setRole('investor')}
-              className={cn(
-                'p-4 rounded-xl border-2 transition-all text-left',
-                role === 'investor'
-                  ? 'border-primary bg-primary/10'
-                  : 'border-border hover:border-primary/50'
-              )}
+              aria-pressed={role === 'investor'}
+              className="brand-choice"
             >
               <Building
-                className={cn(
-                  'w-6 h-6 mb-2',
-                  role === 'investor' ? 'text-primary' : 'text-muted-foreground'
-                )}
+                className="w-5 h-5 mb-2"
               />
               <div className="font-medium">Investor</div>
               <div className="text-xs text-muted-foreground">Fund projects</div>
@@ -114,14 +90,14 @@ export default function Signup() {
 
           {/* Separate form sections by role */}
           {role === 'builder' ? (
-            <div className="mb-4 p-3 rounded-lg bg-primary/5 border border-primary/20">
+            <div className="brand-inset mb-5">
               <p className="text-sm text-muted-foreground flex items-center gap-2">
                 <Upload className="w-4 h-4 text-primary" />
                 As a builder you can submit your startup to the Launch Pad list after signing up.
               </p>
             </div>
           ) : (
-            <div className="mb-4 p-3 rounded-lg bg-primary/5 border border-primary/20">
+            <div className="brand-inset mb-5">
               <p className="text-sm text-muted-foreground flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-primary" />
                 As an investor you can discover and back projects on the Launch Pad.
@@ -178,6 +154,7 @@ export default function Signup() {
                 />
                 <button
                   type="button"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 >
@@ -191,14 +168,14 @@ export default function Signup() {
             </div>
 
             {error && (
-              <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
+              <div className="brand-error">
                 {error}
               </div>
             )}
 
-            <Button
+            <GradientButton
               type="submit"
-              className="w-full glow-primary"
+              className="w-full"
               disabled={isLoading}
             >
               {isLoading ? (
@@ -211,17 +188,17 @@ export default function Signup() {
               ) : (
                 'Create Investor Account'
               )}
-            </Button>
+            </GradientButton>
           </form>
 
           <div className="mt-6 text-center text-sm text-muted-foreground">
             Already have an account?{' '}
-            <Link to="/login" className="text-primary hover:underline font-medium">
+            <Link to="/login" className="brand-link">
               Sign in
             </Link>
           </div>
         </div>
-      </motion.div>
+      </GlowCard>
     </div>
   );
 }
