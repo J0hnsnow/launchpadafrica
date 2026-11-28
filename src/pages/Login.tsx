@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Mail, Lock, Eye, EyeOff, Rocket, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { GradientButton, GlowCard, PageHeader } from '@/components/ui-brand';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuthStore } from '@/store/auth-store';
@@ -33,24 +32,16 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md"
-      >
-        <div className="glass-card p-8">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 text-primary mb-4">
-              <Rocket className="w-7 h-7" />
-            </div>
-            <h1 className="text-2xl font-bold mb-2">Welcome Back</h1>
-            <p className="text-muted-foreground">
-              Sign in to continue your journey
-            </p>
-          </div>
-
+    <div className="brand-page brand-backdrop brand-auth">
+      <GlowCard className="brand-auth-layout">
+        <div className="brand-auth-intro">
+          <span className="brand-icon" aria-hidden="true"><Rocket size={23} /></span>
+          <PageHeader
+            title="Welcome Back"
+            description="Sign in to continue your journey"
+          />
+        </div>
+        <div className="brand-auth-body">
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
@@ -84,6 +75,7 @@ export default function Login() {
                 />
                 <button
                   type="button"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 >
@@ -97,14 +89,14 @@ export default function Login() {
             </div>
 
             {error && (
-              <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
+              <div className="brand-error">
                 {error}
               </div>
             )}
 
-            <Button
+            <GradientButton
               type="submit"
-              className="w-full glow-primary"
+              className="w-full"
               disabled={isLoading}
             >
               {isLoading ? (
@@ -115,24 +107,24 @@ export default function Login() {
               ) : (
                 'Sign In'
               )}
-            </Button>
+            </GradientButton>
           </form>
 
           {/* Footer */}
           <div className="mt-6 text-center text-sm text-muted-foreground">
             Don't have an account?{' '}
-            <Link to="/signup" className="text-primary hover:underline font-medium">
+            <Link to="/signup" className="brand-link">
               Sign up
             </Link>
           </div>
 
           {/* Demo hint */}
-          <div className="mt-6 p-4 rounded-lg bg-muted/50 text-sm text-muted-foreground">
+          <div className="brand-inset mt-6 text-sm text-muted-foreground">
             <p className="font-medium text-foreground mb-1">Demo Mode</p>
             <p>Use any email to sign in. Try: amina.okonkwo@example.com</p>
           </div>
         </div>
-      </motion.div>
+      </GlowCard>
     </div>
   );
 }
