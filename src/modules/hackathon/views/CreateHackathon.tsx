@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/store/auth-store';
 import { useHackathonStore } from '../services/hackathon-store';
+import { GlowCard, PageHeader } from '@/components/ui-brand';
 import { CreateHackathonForm } from '../components/CreateHackathonForm';
 import type { CreateHackathonInput } from '../types';
 
@@ -11,8 +12,8 @@ export function CreateHackathon() {
 
   if (!user) {
     return (
-      <div className="container py-8">
-        <p className="text-muted-foreground">Please log in to create a hackathon.</p>
+      <div className="brand-page brand-backdrop max-w-2xl">
+        <GlowCard><PageHeader title="Create a hackathon" description="Please log in to create a hackathon." /></GlowCard>
       </div>
     );
   }
@@ -23,8 +24,8 @@ export function CreateHackathon() {
   };
 
   return (
-    <div className="container py-8 max-w-2xl">
-      <h1 className="text-2xl font-bold mb-6">Create a hackathon</h1>
+    <div className="brand-page brand-backdrop brand-stack max-w-3xl">
+      <PageHeader title="Create a hackathon" />
       <CreateHackathonForm
         hostId={user.id}
         onSubmit={handleSubmit}
