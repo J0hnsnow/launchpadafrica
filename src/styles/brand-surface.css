@@ -164,7 +164,7 @@
 .brand-progress > div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-mint), var(--brand-violet)); }
 .brand-table { width: 100%; font-variant-numeric: tabular-nums; }
 .brand-table :is(th, td) { padding: .7rem clamp(.25rem, 1vw, .85rem); }
-.brand-table th { color: var(--brand-muted); font: 500 .72rem/1.4 var(--brand-mono); }
+.brand-table th { color: var(--brand-muted); font: 500 .72rem/1.4 var(--brand-mono); overflow-wrap: normal; }
 .brand-table td { vertical-align: middle; overflow-wrap: anywhere; }
 .brand-table tbody tr:nth-child(even) { background: hsl(var(--foreground) / .025); }
 .brand-dialog[role="dialog"] { width: min(calc(100% - 2rem), 32rem); max-height: 85dvh; overflow-y: auto; background: var(--brand-panel); }
