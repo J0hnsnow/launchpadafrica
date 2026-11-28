@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { EmptyState, GlowCard, GradientButton, PageHeader, SectionTitle, SkeletonCard } from '@/components/ui-brand';
+import { EventArtwork } from '@/modules/hackathon/components/EventArtwork';
 import {
   Trophy,
   ArrowRight,
@@ -33,17 +34,6 @@ type HackathonDisplay = {
   level?: string;
   eventType?: 'online' | 'hybrid';
   recommended?: boolean;
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const stagger = {
-  visible: {
-    transition: { staggerChildren: 0.06 },
-  },
 };
 
 function statusLabel(status: string): string {
@@ -158,102 +148,71 @@ export default function Hackathons() {
   };
 
   return (
-    <div className="container py-8 max-w-6xl">
-      {error && (
-        <p className="text-destructive text-sm mb-4">{error}</p>
-      )}
+    <div className="brand-page brand-backdrop brand-stack">
+      {error && <p role="alert" className="brand-error">{error}</p>}
       {isLoading && hackathons.length === 0 ? (
-        <p className="text-muted-foreground">Loading hackathons...</p>
+        <SkeletonCard label="Loading hackathons..." />
       ) : (
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={stagger}
-        >
-          {/* Hero – HackQuest-style */}
-          <motion.div variants={fadeUp} className="mb-10">
-            <h1 className="text-3xl sm:text-4xl font-bold mb-2">
-              Explore Hackathons
-            </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl">
-              Welcome to your hackathon dashboard! Manage projects, invite teammates, and track your hackathon journey with ease—all in one place.
-            </p>
-          </motion.div>
+        <>
+          <PageHeader
+            title="Explore Hackathons"
+            description="Welcome to your hackathon dashboard! Manage projects, invite teammates, and track your hackathon journey with ease—all in one place."
+          />
 
-          {/* Host a Hackathon – Project Highlight style */}
-          <motion.section variants={fadeUp} className="mb-10">
-            <div className="rounded-2xl border border-border bg-card/50 p-8 flex flex-col sm:flex-row items-center gap-6">
-              <div className="w-24 h-24 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                <Trophy className="w-12 h-12 text-primary" />
-              </div>
-              <div className="flex-1 text-center sm:text-left">
-                <h2 className="text-xl font-semibold mb-1">Host a Hackathon</h2>
-                <p className="text-muted-foreground text-sm mb-4">
-                  Create your own hackathon, set prizes, invite judges, and run a full event—all in one place.
-                </p>
-                {isAuthenticated ? (
-                  <Button asChild className="shrink-0 glow-primary">
-                    <Link to="/hackathon/create" className="gap-2">
-                      <Plus className="w-4 h-4" />
-                      Create hackathon
-                    </Link>
-                  </Button>
-                ) : (
-                  <Button asChild variant="outline">
-                    <Link to="/login">Sign in to host</Link>
-                  </Button>
-                )}
+          <GlowCard as="section" className="brand-toolbar">
+            <div className="flex items-start gap-4">
+              <span className="brand-icon"><Trophy size={22} /></span>
+              <div>
+                <SectionTitle>Host a Hackathon</SectionTitle>
+                <p className="brand-copy">Create your own hackathon, set prizes, invite judges, and run a full event—all in one place.</p>
               </div>
             </div>
-          </motion.section>
+            {isAuthenticated ? (
+              <GradientButton asChild>
+                <Link to="/hackathon/create"><Plus size={16} />Create hackathon</Link>
+              </GradientButton>
+            ) : (
+              <Button asChild variant="outline"><Link to="/login">Sign in to host</Link></Button>
+            )}
+          </GlowCard>
 
-          {/* Project Highlight – optional section title */}
-          <motion.div variants={fadeUp} className="mb-4">
-            <h2 className="text-lg font-semibold text-muted-foreground">Project Highlight</h2>
-          </motion.div>
-
-          {/* Filters – All Hackathon */}
-          <motion.div variants={fadeUp} className="mb-6 flex flex-wrap items-center gap-2">
-            <span className="text-sm font-medium text-muted-foreground">All Hackathon</span>
-            <div className="flex flex-wrap items-center gap-2 ml-2">
+          <GlowCard className="space-y-4">
+            <SectionTitle>Project Highlight</SectionTitle>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="brand-label">All Hackathon</span>
               <span className="text-xs text-muted-foreground">Total Prize</span>
               <span className="text-xs text-muted-foreground">Ecosystem</span>
               <button
                 type="button"
                 onClick={() => setFilterStatus(filterStatus === 'active' ? null : 'active')}
-                className={cn(
-                  'px-2.5 py-1 rounded-md text-xs font-medium transition-colors',
-                  filterStatus === 'active' ? 'bg-primary text-primary-foreground' : 'bg-muted/60 text-muted-foreground hover:bg-muted'
-                )}
+                aria-pressed={filterStatus === 'active'}
+                className="brand-choice"
               >
                 Live
-                </button>
+              </button>
               <button
                 type="button"
                 onClick={() => setFilterStatus(filterStatus === 'upcoming' ? null : 'upcoming')}
-                className={cn(
-                  'px-2.5 py-1 rounded-md text-xs font-medium transition-colors',
-                  filterStatus === 'upcoming' ? 'bg-primary text-primary-foreground' : 'bg-muted/60 text-muted-foreground hover:bg-muted'
-                )}
+                aria-pressed={filterStatus === 'upcoming'}
+                className="brand-choice"
               >
                 Upcoming
-                </button>
+              </button>
               <button
                 type="button"
                 onClick={() => setFilterStatus(filterStatus === 'completed' ? null : 'completed')}
-                className={cn(
-                  'px-2.5 py-1 rounded-md text-xs font-medium transition-colors',
-                  filterStatus === 'completed' ? 'bg-primary text-primary-foreground' : 'bg-muted/60 text-muted-foreground hover:bg-muted'
-                )}
+                aria-pressed={filterStatus === 'completed'}
+                className="brand-choice"
               >
                 Ended
-                </button>
+              </button>
               <span className="text-xs text-muted-foreground ml-2">Tech Stack</span>
               <span className="text-xs text-muted-foreground">Status</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'date' | 'prize' | 'participants')}
-                className="ml-2 px-2 py-1 rounded-md text-xs border border-input bg-background"
+                aria-label="Sort hackathons"
+                className="brand-choice"
               >
                 <option value="date">Sort By Date</option>
                 <option value="prize">Sort By Prize</option>
@@ -267,54 +226,54 @@ export default function Hackathons() {
                 >
                   <X className="w-3 h-3" />
                   Clear all
-                </button>
+              </button>
               )}
             </div>
-          </motion.div>
+          </GlowCard>
 
           {/* Past Hackathon */}
           {pastHackathons.length > 0 && (
-            <motion.section variants={fadeUp} className="mb-10">
-              <h2 className="text-lg font-semibold mb-4">Past Hackathon</h2>
-              <div className="mb-4">
+            <section>
+              <div className="brand-toolbar mb-4">
+                <SectionTitle>Past Hackathon</SectionTitle>
                 <Link
                   to="/hackathons?view=past"
-                  className="text-sm text-primary hover:underline"
+                  className="brand-link text-sm"
                 >
                   View more
                 </Link>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="brand-grid">
                 {pastHackathons.slice(0, 6).map((hackathon) => (
                   <HackathonCard key={hackathon.id} hackathon={hackathon} />
                 ))}
               </div>
-            </motion.section>
+            </section>
           )}
 
           {/* All Hackathon (Live + Upcoming) */}
-          <motion.section variants={fadeUp} className="mb-10">
-            <h2 className="text-lg font-semibold mb-6">All Hackathon</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section>
+            <SectionTitle className="mb-4">All Hackathon</SectionTitle>
+            <div className="brand-grid">
               {liveAndUpcoming.map((hackathon) => (
                 <HackathonCard key={hackathon.id} hackathon={hackathon} />
               ))}
               {filtered.length === 0 && (
-                <p className="text-muted-foreground col-span-full py-8 text-center">
-                  No hackathons match your filters.
-                </p>
+                <GlowCard className="col-span-full">
+                  <EmptyState icon={Trophy} title="No hackathons match your filters." />
+                </GlowCard>
               )}
             </div>
-          </motion.section>
+          </section>
 
           {/* Hackathons Highlight – carousel */}
           {highlightList.length > 0 && (
-            <motion.section variants={fadeUp} className="mb-8">
-              <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
+            <section>
+              <SectionTitle className="mb-4">
                 <Sparkles className="w-5 h-5 text-primary" />
                 Hackathons Highlight
-              </h2>
-              <div className="relative rounded-2xl overflow-hidden border border-border bg-card">
+              </SectionTitle>
+              <div className="brand-glass brand-glow overflow-hidden">
                 <div
                   className="flex transition-transform duration-300 ease-out"
                   style={{
@@ -328,26 +287,18 @@ export default function Hackathons() {
                       className="flex flex-col md:flex-row shrink-0"
                       style={{ width: `${100 / highlightList.length}%` }}
                     >
-                      <div className="md:w-1/2 h-48 md:h-72 bg-muted relative overflow-hidden">
-                        {h.image ? (
-                          <img
-                            src={h.image}
-                            alt={h.name}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center">
-                            <Trophy className="w-16 h-16 text-muted-foreground/40" />
-                          </div>
-                        )}
-                        <div className="absolute top-3 left-3">
+                      <div className="relative md:w-2/5">
+                        <EventArtwork image={h.image} className="h-40 md:h-full md:min-h-52">
+                          <Trophy size={42} />
+                        </EventArtwork>
+                        <div className="absolute top-3 left-3 rounded-full bg-background">
                           <span className={cn('px-2.5 py-1 rounded-full text-xs font-medium', statusBadgeClass(h.status))}>
                             {statusLabel(h.status)}
                           </span>
                         </div>
                       </div>
-                      <div className="md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
-                        <h3 className="text-xl font-bold mb-2">{h.name}</h3>
+                      <div className="min-w-0 md:flex-1 p-5 md:p-7 flex flex-col justify-center">
+                        <SectionTitle as="h3" className="mb-2">{h.name}</SectionTitle>
                         <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
                           {h.description}
                         </p>
@@ -358,15 +309,15 @@ export default function Hackathons() {
                           <span className="uppercase">{h.eventType || 'Online'}</span>
                           <span>{h.participants}+ participants</span>
                         </div>
-                        <div className="flex items-center gap-3">
-                          <Button asChild className="glow-primary">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <GradientButton asChild>
                             <Link to={`/hackathon/${h.id}`}>
                               {h.status === 'active' || h.status === 'upcoming' ? 'Start Register' : 'View'}
                             </Link>
-                          </Button>
+                          </GradientButton>
                           <Link
                             to={`/hackathon/${h.id}`}
-                            className="text-sm text-primary hover:underline"
+                            className="brand-link text-sm"
                           >
                             View Details
                           </Link>
@@ -376,11 +327,11 @@ export default function Hackathons() {
                   ))}
                 </div>
                 {highlightList.length > 1 && (
-                  <>
+                  <div className="flex items-center justify-center gap-3 border-t p-3">
                     <button
                       type="button"
                       onClick={() => setHighlightIndex((i) => (i - 1 + highlightList.length) % highlightList.length)}
-                      className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 border border-border flex items-center justify-center hover:bg-muted transition-colors"
+                      className="brand-choice flex items-center justify-center"
                       aria-label="Previous"
                     >
                       <ChevronLeft className="w-5 h-5" />
@@ -388,31 +339,31 @@ export default function Hackathons() {
                     <button
                       type="button"
                       onClick={() => setHighlightIndex((i) => (i + 1) % highlightList.length)}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 border border-border flex items-center justify-center hover:bg-muted transition-colors"
+                      className="brand-choice flex items-center justify-center"
                       aria-label="Next"
                     >
                       <ChevronRight className="w-5 h-5" />
                     </button>
-                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {highlightList.map((_, i) => (
                         <button
                           key={i}
                           type="button"
                           onClick={() => setHighlightIndex(i)}
-                          className={cn(
-                            'w-2 h-2 rounded-full transition-colors',
-                            i === highlightIndex ? 'bg-primary' : 'bg-muted-foreground/40'
-                          )}
+                          className="grid h-7 w-7 place-items-center rounded-full"
                           aria-label={`Slide ${i + 1}`}
-                        />
+                          aria-pressed={i === highlightIndex}
+                        >
+                          <span className={cn('h-2 w-2 rounded-full', i === highlightIndex ? 'bg-primary' : 'bg-muted-foreground')} />
+                        </button>
                       ))}
                     </div>
-                  </>
+                  </div>
                 )}
               </div>
-            </motion.section>
+            </section>
           )}
-        </motion.div>
+        </>
       )}
     </div>
   );
@@ -425,21 +376,13 @@ interface HackathonCardProps {
 function HackathonCard({ hackathon }: HackathonCardProps) {
   const countdown = getCountdownOrWinner(hackathon);
   return (
-    <Link to={`/hackathon/${hackathon.id}`} className="block group">
-      <div className="rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors h-full flex flex-col">
-        <div className="aspect-[16/10] bg-muted relative overflow-hidden">
-          {hackathon.image ? (
-            <img
-              src={hackathon.image}
-              alt={hackathon.name}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <Trophy className="w-12 h-12 text-muted-foreground/40" />
-            </div>
-          )}
-          <div className="absolute top-2 left-2 flex flex-wrap gap-1">
+    <Link to={`/hackathon/${hackathon.id}`} className="brand-card-link group">
+      <div className="brand-glass brand-glow overflow-hidden h-full flex flex-col">
+        <div className="relative">
+          <EventArtwork image={hackathon.image} className="h-32">
+            <Trophy size={32} />
+          </EventArtwork>
+          <div className="absolute top-2 left-2 flex flex-wrap gap-1 rounded-lg bg-background p-0.5">
             <span className={cn('px-2 py-0.5 rounded-full text-xs font-medium', statusBadgeClass(hackathon.status))}>
               {statusLabel(hackathon.status)}
             </span>
@@ -451,7 +394,7 @@ function HackathonCard({ hackathon }: HackathonCardProps) {
           </div>
         </div>
         <div className="p-4 flex flex-col flex-1">
-          <h3 className="font-semibold text-base mb-1 line-clamp-2">{hackathon.name}</h3>
+          <SectionTitle as="h3" className="mb-2">{hackathon.name}</SectionTitle>
           <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{hackathon.description}</p>
           {countdown.label && (
             <div className="text-xs text-muted-foreground mb-2">
@@ -468,7 +411,7 @@ function HackathonCard({ hackathon }: HackathonCardProps) {
             <span className="uppercase">{hackathon.eventType || 'Online'}</span>
             <span>{hackathon.participants}+ participants</span>
           </div>
-          <div className="mt-3 flex items-center justify-end text-primary text-sm font-medium group-hover:underline">
+          <div className="brand-link mt-4 flex items-center justify-between border-t pt-3 text-sm group-hover:underline">
             View Details
             <ArrowRight className="w-4 h-4 ml-1" />
           </div>

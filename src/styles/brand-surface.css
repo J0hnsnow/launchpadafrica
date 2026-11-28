@@ -69,6 +69,17 @@
   box-shadow: 0 10px 32px hsl(var(--foreground) / .035), inset 0 1px 0 hsl(var(--glow-primary) / .06);
 }
 .brand-card { min-width: 0; padding: var(--brand-inset); }
+.brand-artwork {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--brand-highlight);
+  background:
+    radial-gradient(ellipse at 85% 90%, hsl(var(--accent) / .17), transparent 60%),
+    repeating-radial-gradient(ellipse at 12% 115%, transparent 0 30px, hsl(var(--glow-primary) / .11) 31px, transparent 32px 54px),
+    var(--brand-panel);
+}
 .brand-inset {
   padding: 1rem;
   border: 1px solid var(--brand-line);

@@ -42,3 +42,5 @@ import { GlowCard, GradientButton, PageHeader, SectionTitle } from '@/components
 | `GradientButton` | Primary action. Accepts the existing button props, including `type`, `disabled` and `asChild` for links |
 
 For an existing element, use `brand-glass` for its panel, `brand-glow` for its edge, `brand-gradient` for display text, or `brand-focus` for a standalone focus ring. Page controls inherit the ring and field styling. Give portaled dialogs the `brand-dialog` class to opt them in. Keep decorative effects static on data-heavy screens. The reduced-motion rules cover descendants of both scopes.
+
+Use `brand-artwork` for a decorative media area with a static orbital pattern. Size the area in its layout. Hackathon cards and avatar links use `EventArtwork` to place the optional event image over an icon or initials. If the image is absent or fails to load, the fallback stays visible. Keep the event name in the accompanying text or accessible link label.
