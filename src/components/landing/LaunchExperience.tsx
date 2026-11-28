@@ -1,25 +1,31 @@
 import { useOutletContext } from 'react-router-dom';
+import { useRef } from 'react';
+import { useScroll } from 'framer-motion';
 import { FlightBackdrop } from './FlightBackdrop';
 import { FlightHero } from './FlightHero';
-import { HowItWorks } from './HowItWorks';
-import { Features } from './Features';
-import { LiveProof } from './LiveProof';
-import { Audiences } from './Audiences';
-import { Closing } from './Closing';
-import { useLandingFeed } from './useLandingFeed';
+import { LaunchFlow } from './LaunchFlow';
+import { ProductDeck } from './ProductDeck';
+import { NetworkProof } from './NetworkProof';
+import { FlightInvitation } from './FlightInvitation';
+import { useFlightMedia } from './useFlightMedia';
 import './flight.css';
+import './chapters.css';
 
 export function LaunchExperience() {
   const { paused } = useOutletContext<{ paused: boolean }>();
-  const feed = useLandingFeed();
+  const journey = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: journey, offset: ['start start', 'end end'] });
+  const reduced = useFlightMedia('(prefers-reduced-motion: reduce)');
+  const fine = useFlightMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+  const moving = !paused && !reduced;
   return (
-    <>
-      <div className="flight" data-paused={paused}>
-        <FlightBackdrop paused={paused} />
-        <FlightHero paused={paused} />
-      </div>
-      <div id="how-it-works"><HowItWorks /></div>
-      <Features /><LiveProof feed={feed} /><Audiences /><Closing />
-    </>
+    <div ref={journey} className="flight" data-paused={!moving}>
+      <FlightBackdrop paused={paused} reduced={reduced} progress={scrollYProgress} />
+      <FlightHero paused={!moving} />
+      <LaunchFlow moving={moving} />
+      <ProductDeck interactive={fine && moving} />
+      <NetworkProof moving={moving} />
+      <FlightInvitation paused={!moving} />
+    </div>
   );
 }

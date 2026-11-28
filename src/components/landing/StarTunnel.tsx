@@ -32,7 +32,10 @@ function makeField(count: number) {
       const radius = 3.1 + random() * .5;
       const point = [Math.cos(angle) * radius * 1.46, Math.sin(angle) * radius * .84, z];
       if (last) threads.push(...last, ...point);
-      if (last && j % 4 === 1) threads.push(...last, point[0] * 1.14, point[1] * 1.23, point[2] - .35, ...point, point[0] * 1.14, point[1] * 1.23, point[2] - .35);
+      if (last && j % 4 === 1) {
+        const spur = [point[0] * 1.14, point[1] * 1.23, point[2] - .35];
+        threads.push(...last, ...spur, ...point, ...spur);
+      }
       last = point;
     }
   }
@@ -41,9 +44,11 @@ function makeField(count: number) {
 
 const vertexShader = `
   attribute float seed;
-  uniform float time, aspect, pixelRatio, influence;
+  uniform float time, aspect, pixelRatio, influence, speed;
   uniform vec2 pointer;
   varying float tone, opacity;
+  varying vec2 direction;
+  varying float stretch;
   void main() {
     vec3 p = position;
     p.xy += .09 * vec2(sin(time*.12+seed*13.), cos(time*.1+seed*8.));
@@ -56,7 +61,9 @@ const vertexShader = `
     clip.xy += normalize(away+vec2(.0001)) / vec2(aspect,1.) * ripple * (.055+.014*sin(distanceToPointer*30.-time*3.))*clip.w;
     gl_Position = clip;
     float depth = -view.z;
-    gl_PointSize = clamp((1.7 + 12.*pow(seed,5.)) * 10./max(depth,1.), 1.4, 17.)*pixelRatio;
+    direction = normalize(uv*vec2(aspect,1.) + vec2(.0001));
+    stretch = 1. + speed * (1.-smoothstep(1.,21.,depth)) * 4.;
+    gl_PointSize = clamp((1.7 + 12.*pow(seed,5.)) * 10./max(depth,1.), 1.4, 17.)*pixelRatio*stretch;
     tone = seed;
     opacity = (.48+.52*seed) * smoothstep(.15,1.5,depth) * (1.-smoothstep(12.,50.,depth));
   }
@@ -64,9 +71,13 @@ const vertexShader = `
 const fragmentShader = `
   uniform vec3 mint, violet, light;
   varying float tone, opacity;
+  varying vec2 direction;
+  varying float stretch;
   void main() {
     vec2 d = (gl_PointCoord-.5)*2.;
-    float r = dot(d,d);
+    d.y *= -1.;
+    vec2 streak = vec2(dot(d,direction),dot(d,vec2(-direction.y,direction.x))*stretch);
+    float r = dot(streak,streak);
     if(r>1.) discard;
     vec3 color = mix(mint,violet,smoothstep(.48,.78,tone));
     color = mix(color,light,smoothstep(.75,.99,tone));
@@ -76,16 +87,17 @@ const fragmentShader = `
   }
 `;
 
-export function StarTunnel({ small, palette, pointer }: { small: boolean; palette: AtlasPalette; pointer: FlightPointer }) {
+export function StarTunnel({ small, palette, pointer, speed }: { small: boolean; palette: AtlasPalette; pointer: FlightPointer; speed: RefObject<number> }) {
   const field = useMemo(() => makeField(small ? 640 : 2400), [small]);
   const { size, gl } = useThree();
   const uniforms = useMemo(() => ({
     time: { value: 0 }, aspect: { value: size.width / size.height }, pixelRatio: { value: gl.getPixelRatio() },
-    pointer: { value: new Vector2() }, influence: { value: 0 },
+    pointer: { value: new Vector2() }, influence: { value: 0 }, speed: { value: 0 },
     mint: { value: new Color(palette.land) }, violet: { value: new Color(palette.violet) }, light: { value: new Color(palette.light) },
   }), [palette, size.width, size.height, gl]);
   useFrame((_, delta) => {
     uniforms.time.value += Math.min(delta, .05);
+    uniforms.speed.value = speed.current ?? 0;
     const p = pointer.current;
     if (p) uniforms.pointer.value.set(p.x, p.y);
     const target = p?.active && !small ? 1 : 0;

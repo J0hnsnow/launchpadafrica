@@ -1,0 +1,74 @@
+.flight-hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, color-mix(in srgb,var(--lp-bg) 53%,transparent), transparent 58%); }
+.flight-chapter {
+  padding-block: calc(var(--lp-header-height) + 30px);
+  isolation: isolate;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb,var(--lp-bg) 64%,transparent) 18%, color-mix(in srgb,var(--lp-bg) 76%,transparent) 77%, transparent);
+}
+.flight-chapter h2 { font-size: clamp(3.2rem, 6.1vw, 6.2rem); text-wrap: balance; }
+.flight-backdrop:has(.flight-static-world) ~ .flight-chapter { background-color: color-mix(in srgb,var(--lp-bg) 88%,transparent); }
+.flight-flow-layout { display: grid; grid-template-columns: .86fr 1.14fr; align-items: center; gap: clamp(25px,4vw,68px); }
+.flight-chapter-copy p { color: var(--lp-muted); max-width: 34ch; min-height: 3.1em; margin-top: 22px; font-size: clamp(1rem,1.35vw,1.2rem); line-height: 1.55; }
+.flow-map { position: relative; width: 100%; aspect-ratio: 600/425; background: radial-gradient(ellipse, color-mix(in srgb,var(--lp-mint) 10%,transparent),transparent 64%); }
+.flow-map > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.flow-pulse { animation: flight-circuit 7s linear infinite; animation-play-state: paused; }
+.flow-map[data-playing=true] .flow-pulse { animation-play-state: running; }
+@keyframes flight-circuit { to { stroke-dashoffset: -100; } }
+.flow-stop { --node-size: clamp(42px,4.5vw,64px); position: absolute; display: grid; justify-items: center; transform: translate(-50%,calc(var(--node-size) * -.5)); width: max-content; border-radius: 8px; }
+.flow-stop-0 { left: 24.17%; top: 23.53%; }
+.flow-stop-1 { left: 79%; top: 44.24%; }
+.flow-stop-2 { left: 32.5%; top: 75.53%; }
+.flow-node { display: grid; place-items: center; width: var(--node-size); aspect-ratio: 1; border-radius: 50%; color: var(--lp-violet); background: var(--lp-panel); border: 1px solid color-mix(in srgb,var(--lp-violet) 65%,var(--lp-bg)); transition: box-shadow .3s,border-color .3s; }
+.flow-name { margin-top: 6px; padding: 3px 7px; border-radius: 5px; color: var(--lp-ink); background: color-mix(in srgb,var(--lp-bg) 88%,transparent); font: 550 clamp(.83rem,1.4vw,1.1rem)/1.3 var(--lp-display); letter-spacing: -.025em; white-space: nowrap; }
+.flow-stop[aria-pressed=true] .flow-node { color: var(--lp-highlight); border-color: currentColor; box-shadow: 0 0 0 6px color-mix(in srgb,var(--lp-mint) 9%,transparent),0 0 29px color-mix(in srgb,var(--lp-mint) 23%,transparent); }
+.product-deck { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(10px,1.5vw,22px); margin-top: clamp(30px,4.5vw,68px); }
+.product-link { --product-color: var(--lp-highlight); display: block; min-width: 0; perspective: 850px; border-radius: 15px; }
+.product-link:nth-child(even) { --product-color: var(--lp-violet); }
+.product-face { position: relative; display: flex; height: 100%; min-height: clamp(218px,23vw,320px); flex-direction: column; justify-content: flex-end; padding: clamp(16px,1.8vw,28px); border: 1px solid var(--lp-line); border-radius: inherit; background: radial-gradient(ellipse at 70% 34%,color-mix(in srgb,var(--product-color) 11%,transparent),transparent 68%),color-mix(in srgb,var(--lp-panel) 96%,transparent); transform: rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)); transition: transform .17s ease-out,border-color .25s; }
+.product-link:hover .product-face, .product-link:focus-visible .product-face { border-color: color-mix(in srgb,var(--product-color) 70%,var(--lp-bg)); }
+.product-arrow { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid var(--lp-line); border-radius: 50%; color: var(--lp-muted); }
+.product-link:hover .product-arrow, .product-link:focus-visible .product-arrow { color: var(--product-color); }
+.product-art { display: block; align-self: center; width: min(100%,240px); color: var(--product-color); margin: 16px 0 auto; }
+.product-face h3 { margin-top: 10px; min-height: 2.2em; max-width: 12ch; font-size: clamp(1.17rem,1.9vw,1.65rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 550; }
+.flight-proof h2 { text-align: center; }
+.network-counts { display: flex; justify-content: center; flex-wrap: wrap; gap: 0; margin: clamp(35px,5vw,78px) auto 0; max-width: 1110px; padding-block: clamp(24px,4vw,62px); border-block: 1px solid var(--lp-line); background: radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--lp-violet) 7%,transparent),transparent 75%); }
+.network-count { display: flex; flex: 1 1 0; min-width: 0; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 12px; }
+.network-count + .network-count { border-left: 1px solid var(--lp-line); }
+.network-count dt { font: 500 clamp(.65rem,1vw,.8rem)/1.55 var(--lp-mono); letter-spacing: .09em; color: var(--lp-muted); text-align: center; text-transform: uppercase; }
+.network-count dd { font: 500 clamp(3.7rem,8vw,8rem)/1 var(--lp-display); letter-spacing: -.075em; color: var(--lp-highlight); font-variant-numeric: tabular-nums; }
+.network-count:nth-child(2) dd { color: var(--lp-violet); }
+.count-skeleton { display: block; width: 1.1em; height: .82em; border-radius: 7px; background: var(--lp-line); animation: count-loading 1.3s ease-in-out infinite alternate; }
+@keyframes count-loading { to { opacity: .5; } }
+.flight-invitation { overflow: hidden; text-align: center; padding-bottom: clamp(140px,17vh,210px); }
+.flight-invitation .flight-actions { justify-content: center; }
+.flight-invite-copy { position: relative; z-index: 1; }
+.flight-horizon { position: absolute; z-index: -1; left: -20%; top: 65%; width: 140%; height: 66%; border-radius: 50%; transform: rotate(-6deg); border-top: 1px solid color-mix(in srgb,var(--lp-highlight) 69%,transparent); background: linear-gradient(180deg,color-mix(in srgb,var(--lp-mint) 15%,var(--lp-bg)),var(--lp-bg) 34%); box-shadow: 0 -10px 70px color-mix(in srgb,var(--lp-mint) 15%,transparent); }
+.flight-horizon i { position: absolute; inset: -7% -2% 5%; border-top: 1px solid color-mix(in srgb,var(--lp-violet) 35%,transparent); border-radius: 50%; }
+.flight-horizon i:nth-child(2) { inset: 8% -4% -10%; }
+.flight-horizon i:nth-child(3) { inset: 17% -7% -20%; }
+.flight-footer { position: absolute; inset: auto 0 0; border-top: 1px solid var(--lp-line); background: color-mix(in srgb,var(--lp-bg) 96%,transparent); }
+.flight-footer .lp-wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 25px; }
+.flight-footer nav { display: flex; flex-wrap: wrap; gap: 14px 23px; }
+.flight-footer nav a { font-size: .85rem; color: var(--lp-muted); }
+.flight-footer nav a:hover { color: var(--lp-highlight); }
+@media (min-width: 768px) and (max-width: 950px) { .product-face { padding: 14px; } .product-arrow { top: 9px; right: 9px; } }
+@media (max-width: 767px) {
+  .flight-hero::before { background: linear-gradient(180deg,color-mix(in srgb,var(--lp-bg) 42%,transparent),transparent 58%); }
+  .flight-chapter { padding-block: max(var(--lp-header-height),7vh); }
+  .flight-chapter h2 { font-size: clamp(2.9rem,9.5vw,4.5rem); }
+  .flight-flow-layout { grid-template-columns: 1fr; gap: 15px; }
+  .flight-chapter-copy p { margin-top: 16px; max-width: 32ch; }
+  .flow-map { max-width: 460px; margin: 0 auto; }
+  .flow-node svg { width: 18px; }
+  .product-deck { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 25px; }
+  .product-face { min-height: 170px; padding: 12px; }
+  .product-art { width: min(100%,150px); margin: 3px auto 0; }
+  .product-arrow { top: 8px; right: 8px; width: 24px; height: 24px; }
+  .product-face h3 { font-size: 1.12rem; margin-top: auto; }
+  .network-counts { padding-block: 25px; }
+  .network-count dt { min-height: 3.1em; padding-inline: 5px; }
+  .flight-invitation { padding-bottom: 150px; }
+  .flight-footer .lp-wrap { flex-direction: column; align-items: flex-start; padding-block: 20px; gap: 15px; }
+  .flight-footer nav { gap: 10px 16px; text-align: left; }
+}
+@media (hover: none), (max-width: 767px), (prefers-reduced-motion: reduce) { .product-face { transform: none; } }
+.flight[data-paused=true] .product-face { transform: none; }

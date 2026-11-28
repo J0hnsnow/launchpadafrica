@@ -2,7 +2,7 @@ import { useId } from 'react';
 
 // A small vector poster keeps the first paint independent of WebGL and fonts.
 export function StaticWorld() {
-  const id = useId().replaceAll(':', '');
+  const id = useId().replace(/:/g, '');
   const fill = (name: string) => 'url(#' + id + name + ')';
   return (
     <div className="flight-static-world" aria-hidden="true">

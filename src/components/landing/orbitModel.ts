@@ -89,18 +89,4 @@ export function orbitScale(width: number, height: number) {
   return Math.min(width / 3.14, height / 2.45);
 }
 
-export function atlasPalette(element: HTMLElement) {
-  const sample = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
-  const swatch = document.createElement('span');
-  element.append(swatch);
-  function color(token: string) {
-    swatch.style.color = 'var(--lp-' + token + ')';
-    sample.fillStyle = getComputedStyle(swatch).color;
-    sample.fillRect(0, 0, 1, 1);
-    return '#' + Array.from(sample.getImageData(0, 0, 1, 1).data.slice(0, 3), n => n.toString(16).padStart(2, '0')).join('');
-  }
-  const palette = { land: color('land'), ocean: color('ocean'), violet: color('violet'), light: color('starlight') };
-  swatch.remove();
-  return palette;
-}
-export type AtlasPalette = ReturnType<typeof atlasPalette>;
+export { atlasPalette, type AtlasPalette } from './brand';

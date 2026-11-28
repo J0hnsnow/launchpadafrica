@@ -64,6 +64,17 @@
   .flight-sky { background: radial-gradient(ellipse at 68% 66%, color-mix(in srgb,var(--lp-violet) 13%,transparent),transparent 45%), radial-gradient(ellipse at 40% 60%,color-mix(in srgb,var(--lp-land) 13%,transparent),transparent 46%), var(--lp-bg); }
   .flight-scroll { bottom: 18px; }
 }
+@media (max-width: 767px) and (max-height: 670px) {
+  .flight-hero { padding-top: 77px; padding-bottom: 210px; }
+  .flight-hero h1 { font-size: clamp(2.8rem,9vw,3.5rem); }
+  .flight-hero p { margin-top: 11px; }
+  .flight-hero .flight-actions { margin-top: 13px; }
+}
+@media (max-width: 767px) and (orientation: landscape) {
+  .flight-hero { align-content: center; padding-block: 68px 54px; }
+  .flight-hero p { max-width: 45%; font-size: .9rem; }
+  .flight-static-world { left: 73.3%; top: 49.2%; width: min(56.3vw,92.8svh); }
+}
 @media (prefers-reduced-motion: reduce) {
   .flight *, .flight *::before, .flight *::after { animation: none !important; }
   .flight-button-face { transform: none; }

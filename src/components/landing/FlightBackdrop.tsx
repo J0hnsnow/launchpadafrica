@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useAppStore } from '@/store/app-store';
-import { atlasPalette, type AtlasPalette } from './orbitModel';
+import type { MotionValue } from 'framer-motion';
+import { atlasPalette, type AtlasPalette } from './brand';
 import { StaticWorld } from './StaticWorld';
 import { useFlightMedia } from './useFlightMedia';
 
@@ -14,14 +15,13 @@ class SceneBoundary extends Component<{ children: ReactNode; onUnavailable: () =
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export function FlightBackdrop({ paused }: { paused: boolean }) {
+export function FlightBackdrop({ paused, reduced, progress }: { paused: boolean; reduced: boolean; progress: MotionValue<number> }) {
   const host = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const pointer = useRef({ x: 0, y: 0, active: false });
   const theme = useAppStore(state => state.theme);
   const small = useFlightMedia('(max-width: 767px)');
   const fine = useFlightMedia('(hover: hover) and (pointer: fine)');
-  const reduced = useFlightMedia('(prefers-reduced-motion: reduce)');
   const [palette, setPalette] = useState<AtlasPalette>();
   const [visible, setVisible] = useState(false);
   const [foreground, setForeground] = useState(!document.hidden);
@@ -40,7 +40,11 @@ export function FlightBackdrop({ paused }: { paused: boolean }) {
   useEffect(() => {
     if (reduced || failed || !host.current) return;
     if (!window.WebGL2RenderingContext) { onUnavailable(); return; }
-    setPalette(atlasPalette(host.current));
+    try {
+      setPalette(atlasPalette(host.current));
+    } catch {
+      onUnavailable();
+    }
   }, [theme, reduced, failed, onUnavailable]);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
@@ -87,7 +91,7 @@ export function FlightBackdrop({ paused }: { paused: boolean }) {
       {showScene && palette && (
         <SceneBoundary onUnavailable={onUnavailable}>
           <Suspense fallback={null}>
-            <FlightScene palette={palette} small={small} pointer={pointer} active={visible && foreground && !paused}
+            <FlightScene palette={palette} small={small} pointer={pointer} progress={progress} active={visible && foreground && !paused}
               onReady={onReady} onUnavailable={onUnavailable} />
           </Suspense>
         </SceneBoundary>
