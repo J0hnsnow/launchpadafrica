@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Slider } from '@/components/ui/slider';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { GlowCard, GradientButton, SectionTitle } from '@/components/ui-brand';
 import {
   Select,
   SelectContent,
@@ -76,19 +75,19 @@ export function JudgeScoreForm({
   };
 
   return (
-    <Card className="glass-card">
-      <CardHeader>
-        <CardTitle>Submit scores</CardTitle>
+    <GlowCard as="section">
+      <header className="mb-5 space-y-2">
+        <SectionTitle>Submit scores</SectionTitle>
         <p className="text-sm text-muted-foreground">
           Select a project and rate it. You can update your score by submitting again.
         </p>
-      </CardHeader>
-      <CardContent>
+      </header>
+      <div>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <Label>Project</Label>
+            <Label htmlFor="score-project">Project</Label>
             <Select value={selectedProject} onValueChange={setSelectedProject} required>
-              <SelectTrigger>
+              <SelectTrigger id="score-project">
                 <SelectValue placeholder="Choose a project to score" />
               </SelectTrigger>
               <SelectContent>
@@ -106,7 +105,7 @@ export function JudgeScoreForm({
               {criteria.length > 0 ? (
                 <div className="space-y-4">
                   {criteria.map((c) => (
-                    <div key={c.id} className="space-y-2">
+                    <div key={c.id} className="brand-inset space-y-3">
                       <Label>
                         {c.name} ({c.weight}% weight)
                       </Label>
@@ -146,11 +145,11 @@ export function JudgeScoreForm({
             </>
           )}
 
-          <Button type="submit" disabled={!selectedProject}>
+          <GradientButton type="submit" disabled={!selectedProject}>
             Submit score
-          </Button>
+          </GradientButton>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </GlowCard>
   );
 }

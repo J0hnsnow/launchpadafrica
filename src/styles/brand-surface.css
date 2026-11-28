@@ -156,6 +156,10 @@
   gap: .2rem; padding: .3rem; border: 1px solid var(--brand-line); border-radius: 12px; background: var(--brand-panel);
 }
 .brand-tabs [role="tab"] { min-width: 0; flex-wrap: wrap; gap: .2rem .45rem; padding: .5rem .1rem; border: 1px solid transparent; border-radius: 8px; white-space: normal; color: var(--brand-muted); }
+.brand-tabs.brand-tabs-flow[role="tablist"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  align-items: stretch;
+}
 .brand-progress { height: .45rem; overflow: hidden; border-radius: 1rem; background: var(--brand-line); }
 .brand-progress > div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-mint), var(--brand-violet)); }
 .brand-dialog[role="dialog"] { width: min(calc(100% - 2rem), 32rem); max-height: 85dvh; overflow-y: auto; background: var(--brand-panel); }

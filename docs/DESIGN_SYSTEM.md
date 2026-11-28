@@ -44,3 +44,5 @@ import { GlowCard, GradientButton, PageHeader, SectionTitle } from '@/components
 For an existing element, use `brand-glass` for its panel, `brand-glow` for its edge, `brand-gradient` for display text, or `brand-focus` for a standalone focus ring. Page controls inherit the ring and field styling. Give portaled dialogs the `brand-dialog` class to opt them in. Keep decorative effects static on data-heavy screens. The reduced-motion rules cover descendants of both scopes.
 
 Use `brand-artwork` for a decorative media area with a static orbital pattern. Size the area in its layout. Hackathon cards and avatar links use `EventArtwork` to place the optional event image over an icon or initials. If the image is absent or fails to load, the fallback stays visible. Keep the event name in the accompanying text or accessible link label.
+
+Add `brand-tabs-flow` alongside `brand-tabs` on a tablist with a variable number of controls. Its columns wrap with the available panel width, including when an additional role-specific tab appears.

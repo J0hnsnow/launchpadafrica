@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -9,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { GlowCard, GradientButton, SectionTitle } from '@/components/ui-brand';
 import { Badge } from '@/components/ui/badge';
 import { UserPlus, Mail, UserCheck } from 'lucide-react';
 import type { HackathonInvitation, HackathonInviteRole } from '../types';
@@ -43,20 +42,20 @@ export function InviteParticipants({
   const accepted = invitations.filter((i) => i.status === 'accepted');
 
   return (
-    <Card className="glass-card">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+    <GlowCard as="section">
+      <header className="mb-5 space-y-2">
+        <SectionTitle>
           <UserPlus className="w-5 h-5 text-primary" />
           Invite participants & judges
-        </CardTitle>
+        </SectionTitle>
         <p className="text-sm text-muted-foreground">
           Send invites by email. They can join as a participant or judge.
         </p>
-      </CardHeader>
-      <CardContent className="space-y-6">
+      </header>
+      <div className="space-y-6">
         {isHost && (
           <form onSubmit={handleInvite} className="flex flex-wrap items-end gap-2">
-            <div className="flex-1 min-w-[200px] space-y-2">
+            <div className="min-w-0 grow basis-56 space-y-2">
               <Label htmlFor="invite-email">Email</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -71,9 +70,9 @@ export function InviteParticipants({
               </div>
             </div>
             <div className="w-[140px] space-y-2">
-              <Label>Role</Label>
+              <Label htmlFor="invite-role">Role</Label>
               <Select value={role} onValueChange={(v) => setRole(v as HackathonInviteRole)}>
-                <SelectTrigger>
+                <SelectTrigger id="invite-role">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -82,17 +81,17 @@ export function InviteParticipants({
                 </SelectContent>
               </Select>
             </div>
-            <Button type="submit" size="default">
+            <GradientButton type="submit">
               Send invite
-            </Button>
+            </GradientButton>
           </form>
         )}
 
         <div>
-          <h4 className="text-sm font-medium mb-2 flex items-center gap-2">
+          <SectionTitle as="h3" className="mb-3">
             <Mail className="w-4 h-4" />
             Invitations ({invitations.length})
-          </h4>
+          </SectionTitle>
           {invitations.length === 0 ? (
             <p className="text-sm text-muted-foreground">No invitations yet.</p>
           ) : (
@@ -100,9 +99,9 @@ export function InviteParticipants({
               {invitations.map((inv) => (
                 <li
                   key={inv.id}
-                  className="flex items-center justify-between gap-2 py-2 px-3 rounded-lg bg-muted/50 text-sm"
+                  className="brand-toolbar brand-inset text-sm"
                 >
-                  <span className="truncate">{inv.email}</span>
+                  <span className="min-w-0 break-words">{inv.email}</span>
                   <div className="flex items-center gap-2 shrink-0">
                     <Badge variant="secondary" className="text-xs">
                       {inv.role}
@@ -118,7 +117,7 @@ export function InviteParticipants({
             </ul>
           )}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </GlowCard>
   );
 }

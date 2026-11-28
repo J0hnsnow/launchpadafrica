@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { EmptyState, GlowCard, GradientButton, PageHeader, SectionTitle, SkeletonCard, StatTile } from '@/components/ui-brand';
 import { Badge } from '@/components/ui/badge';
 import {
   ArrowLeft,
@@ -53,29 +53,31 @@ export function HackathonManage() {
   const [finalizing, setFinalizing] = useState(false);
   if (!id) {
     return (
-      <div className="container py-8">
-        <p className="text-muted-foreground">Invalid hackathon.</p>
-        <Button asChild variant="link" className="mt-4">
-          <Link to="/hackathons">Back to Hackathons</Link>
-        </Button>
+      <div className="brand-page brand-backdrop brand-stack">
+        <GlowCard>
+          <EmptyState icon={Trophy} title="Invalid hackathon.">
+            <Button asChild variant="outline"><Link to="/hackathons">Back to Hackathons</Link></Button>
+          </EmptyState>
+        </GlowCard>
       </div>
     );
   }
   if (isLoading && !hackathon) {
     return (
-      <div className="container py-8">
-        <p className="text-muted-foreground">Loading hackathon...</p>
+      <div className="brand-page brand-backdrop brand-stack">
+        <SkeletonCard label="Loading hackathon..." />
       </div>
     );
   }
   if (!hackathon) {
     return (
-      <div className="container py-8">
-        {error && <p className="text-destructive text-sm mb-4">{error}</p>}
-        <p className="text-muted-foreground">Hackathon not found.</p>
-        <Button asChild variant="link" className="mt-4">
-          <Link to="/hackathons">Back to Hackathons</Link>
-        </Button>
+      <div className="brand-page brand-backdrop brand-stack">
+        {error && <p role="alert" className="brand-error">{error}</p>}
+        <GlowCard>
+          <EmptyState icon={Trophy} title="Hackathon not found.">
+            <Button asChild variant="outline"><Link to="/hackathons">Back to Hackathons</Link></Button>
+          </EmptyState>
+        </GlowCard>
       </div>
     );
   }
@@ -120,8 +122,8 @@ export function HackathonManage() {
   };
 
   return (
-    <div className="container py-8">
-      <div className="mb-6">
+    <div className="brand-page brand-backdrop brand-stack">
+      <div>
         <Button asChild variant="ghost" size="sm" className="gap-2">
           <Link to={`/hackathon/${hackathon.id}`}>
             <ArrowLeft className="w-4 h-4" />
@@ -130,21 +132,18 @@ export function HackathonManage() {
         </Button>
       </div>
 
-      <div className="mb-8">
-        <div className="flex items-center gap-3 mb-2">
-          <h1 className="text-2xl font-bold">{hackathon.name}</h1>
-          <Badge variant={hackathon.status === 'active' ? 'default' : 'secondary'}>
-            {hackathon.status}
-          </Badge>
+      <div>
+        <div className="brand-toolbar">
+          <PageHeader title={hackathon.name} description={hackathon.description} />
+          <Badge variant={hackathon.status === 'active' ? 'default' : 'secondary'}>{hackathon.status}</Badge>
         </div>
-        <p className="text-muted-foreground">{hackathon.description}</p>
-        <p className="text-sm text-muted-foreground mt-2">
+        <p className="brand-label mt-4">
           {format(new Date(hackathon.startDate), 'MMM d')} – {format(new Date(hackathon.endDate), 'MMM d, yyyy')} · {hackathon.location}
         </p>
       </div>
 
       <Tabs defaultValue="overview" className="space-y-6">
-        <TabsList className="flex flex-wrap gap-2">
+        <TabsList aria-label="Hackathon management" className="brand-tabs brand-tabs-flow">
           <TabsTrigger value="overview" className="gap-2">
             <LayoutDashboard className="w-4 h-4" />
             Overview
@@ -177,41 +176,27 @@ export function HackathonManage() {
         </TabsList>
 
         <TabsContent value="overview">
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card className="glass-card">
-              <CardHeader>
-                <CardTitle className="text-base">Quick stats</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Participants</span>
-                  <span className="font-medium">{participants.length}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Judges</span>
-                  <span className="font-medium">{judges.length}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Awards</span>
-                  <span className="font-medium">{awards.length}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Invitations</span>
-                  <span className="font-medium">{invitations.length}</span>
-                </div>
-              </CardContent>
-            </Card>
+          <div className="brand-columns">
+            <section>
+              <SectionTitle className="mb-4">Quick stats</SectionTitle>
+              <div className="grid grid-cols-2 gap-3">
+                <StatTile icon={Users} label="Participants" value={participants.length} />
+                <StatTile icon={UserCheck} label="Judges" value={judges.length} />
+                <StatTile icon={Award} label="Awards" value={awards.length} />
+                <StatTile icon={Mail} label="Invitations" value={invitations.length} />
+              </div>
+            </section>
             <AwardsPanel hackathonId={hackathon.id} awards={awards} isHost={isHost} />
           </div>
         </TabsContent>
 
         <TabsContent value="participants">
-          <Card className="glass-card">
-            <CardHeader>
-              <CardTitle>Participants</CardTitle>
+          <GlowCard as="section">
+            <header className="mb-5 space-y-2">
+              <SectionTitle>Participants</SectionTitle>
               <p className="text-sm text-muted-foreground">Teams and projects registered for this hackathon.</p>
-            </CardHeader>
-            <CardContent>
+            </header>
+            <div>
               {participants.length === 0 ? (
                 <p className="text-muted-foreground text-sm">No participants yet. Use the Invite tab to send invites.</p>
               ) : (
@@ -219,7 +204,7 @@ export function HackathonManage() {
                   {participants.map((p) => (
                     <li
                       key={p.id}
-                      className="flex items-center justify-between py-2 px-3 rounded-lg bg-muted/50 text-sm"
+                      className="brand-toolbar brand-inset text-sm"
                     >
                       <span className="font-medium">{p.projectName ?? p.teamName ?? 'Team'}</span>
                       <Badge variant={p.status === 'submitted' ? 'default' : 'secondary'}>{p.status}</Badge>
@@ -227,8 +212,8 @@ export function HackathonManage() {
                   ))}
                 </ul>
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </GlowCard>
         </TabsContent>
 
         <TabsContent value="invite">
@@ -242,26 +227,26 @@ export function HackathonManage() {
         </TabsContent>
 
         <TabsContent value="judges">
-          <Card className="glass-card">
-            <CardHeader>
-              <CardTitle>Judges</CardTitle>
+          <GlowCard as="section">
+            <header className="mb-5 space-y-2">
+              <SectionTitle>Judges</SectionTitle>
               <p className="text-sm text-muted-foreground">People who can score projects. Invite them from the Invite tab with role &quot;Judge&quot;.</p>
-            </CardHeader>
-            <CardContent>
+            </header>
+            <div>
               {judges.length === 0 ? (
                 <p className="text-muted-foreground text-sm">No judges yet.</p>
               ) : (
                 <ul className="space-y-2">
                   {judges.map((j) => (
-                    <li key={j.id} className="flex items-center justify-between py-2 px-3 rounded-lg bg-muted/50 text-sm">
+                    <li key={j.id} className="brand-toolbar brand-inset text-sm">
                       <span>{j.name}</span>
                       <span className="text-muted-foreground text-xs">{j.email}</span>
                     </li>
                   ))}
                 </ul>
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </GlowCard>
         </TabsContent>
 
         <TabsContent value="awards">
@@ -270,26 +255,26 @@ export function HackathonManage() {
 
         <TabsContent value="scoreboard">
           {isHost && (hackathon.status === 'judging' || hackathon.status === 'active') && scoreboardData.length > 0 && (
-            <Card className="glass-card mb-6 border-primary/30">
-              <CardHeader>
-                <CardTitle className="text-base flex items-center gap-2">
+            <GlowCard as="section" className="mb-6">
+              <header className="mb-5 space-y-2">
+                <SectionTitle>
                   <CheckCircle2 className="w-5 h-5 text-primary" />
                   Automated judging complete
-                </CardTitle>
+                </SectionTitle>
                 <p className="text-sm text-muted-foreground">
                   Finalize winners from the current scoreboard. Top projects will be assigned to awards by rank. This will mark the hackathon as completed.
                 </p>
-              </CardHeader>
-              <CardContent>
-                <Button
+              </header>
+              <div>
+                <GradientButton
                   onClick={handleFinalizeWinners}
                   disabled={finalizing || scoreboardData.length === 0}
                   className="gap-2"
                 >
                   {finalizing ? 'Finalizing…' : 'Finalize winners'}
-                </Button>
-              </CardContent>
-            </Card>
+                </GradientButton>
+              </div>
+            </GlowCard>
           )}
           <Scoreboard
             hackathonId={hackathon.id}
