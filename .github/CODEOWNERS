@@ -1,0 +1,9 @@
+# Proposal for Wekesa to adopt in upstream (replace handles)
+/server.js            @salawekesa
+/src/server/          @salawekesa
+/src/lib/             @salawekesa
+/migrations/          @salawekesa
+/docs/SPEC.md         @salawekesa @J0hnsnow
+/src/pages/           @J0hnsnow
+/src/components/      @J0hnsnow
+/src/styles/          @J0hnsnow
