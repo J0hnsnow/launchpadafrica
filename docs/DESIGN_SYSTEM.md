@@ -1,6 +1,6 @@
 # Launchpad surfaces
 
-The landing and product pages share a palette and three font stacks. The palette is defined in `src/styles/brand-surface.css`, imported once by `src/index.css`. The landing's `brand.ts` maps its existing aliases onto these tokens. Its theme-specific highlights and canvas palette stay local to the landing.
+The landing and product pages share a palette and three font stacks. The palette is defined in `src/styles/brand-surface.css`, imported once by `src/index.css`. The landing's `brand.ts` maps its existing aliases onto these tokens. The product shell reuses its sky colors. The landing owns the canvas palette.
 
 | Token | Use |
 | --- | --- |
@@ -16,12 +16,12 @@ Use Space Grotesk (`--brand-display`) for headings and figures, Inter (`--brand-
 
 ## Page composition
 
-Start a product page with `brand-page brand-backdrop brand-stack`. The backdrop supplies a static grid and two radial gradients. Use `brand-columns` for a body and sidebar, `brand-grid` for a card collection, and `brand-toolbar` for wrapping actions. Keep the existing route layout responsible for app navigation.
+Start a product page with `brand-page brand-stack`. `Layout` supplies a single fixed star field and grid behind all product pages. Only the two soft glows drift on desktop. They pause in hidden tabs and stay static on mobile and with reduced motion. Use `brand-columns` for a body and sidebar, `brand-grid` for a card collection, and `brand-toolbar` for wrapping actions. Keep the existing route layout responsible for app navigation.
 
 ```tsx
 import { GlowCard, GradientButton, PageHeader, SectionTitle } from '@/components/ui-brand';
 
-<div className="brand-page brand-backdrop brand-stack">
+<div className="brand-page brand-stack">
   <PageHeader title={project.name} description={project.tagline} />
   <GlowCard as="section">
     <SectionTitle>Vision</SectionTitle>

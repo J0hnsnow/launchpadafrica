@@ -32,19 +32,44 @@
   overflow-wrap: anywhere;
   font-family: var(--brand-body);
 }
-.brand-backdrop::before {
-  content: '';
+/* The layout owns the sky so route changes and scrolling keep the same horizon. */
+.app-shell { isolation: isolate; background: var(--brand-bg); }
+.app-atmosphere {
   position: fixed;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 82% 12%, hsl(var(--glow-accent) / .09), transparent 45%),
-    radial-gradient(ellipse at 24% 4%, hsl(var(--glow-primary) / .075), transparent 45%),
-    linear-gradient(hsl(var(--foreground) / .035) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, hsl(var(--foreground) / .035) 1px, transparent 1px) 0 0 / 40px 40px,
-    var(--brand-bg);
+    radial-gradient(1px 1px at 18px 49px, color-mix(in srgb, var(--lp-highlight) 38%, transparent) 60%, transparent) 0 0 / 153px 139px,
+    radial-gradient(1px 1px at 58px 37px, color-mix(in srgb, var(--lp-violet) 40%, transparent) 55%, transparent) 0 0 / 211px 177px,
+    linear-gradient(hsl(var(--foreground) / .032) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, hsl(var(--foreground) / .032) 1px, transparent 1px) 0 0 / 48px 48px,
+    var(--lp-bg);
 }
+.app-atmosphere::before, .app-atmosphere::after {
+  content: '';
+  position: absolute;
+  width: min(85vw, 68rem);
+  height: min(90vh, 55rem);
+}
+.app-atmosphere::before {
+  top: -25%; left: -12%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--lp-mint) 14%, transparent), transparent 70%);
+}
+.app-atmosphere::after {
+  top: 10%; right: -24%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--lp-violet) 13%, transparent), transparent 70%);
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .app-atmosphere::before { animation: atmosphere-drift 90s ease-in-out infinite alternate; }
+  .app-atmosphere::after { animation: atmosphere-drift 118s ease-in-out infinite alternate-reverse; }
+  .app-atmosphere[data-paused=true]::before, .app-atmosphere[data-paused=true]::after { animation-play-state: paused; }
+}
+@keyframes atmosphere-drift { to { transform: translate(6%, 7%); } }
+
+.app-shell .text-muted-foreground { color: var(--brand-muted); }
+.app-shell :is(a, p, span).text-primary { color: var(--brand-highlight); }
 .brand-stack { display: grid; align-content: start; gap: var(--brand-space); }
 .brand-stack > *, .brand-columns > *, .brand-toolbar > * { min-width: 0; }
 .brand-columns { display: grid; align-items: start; gap: var(--brand-inset); }

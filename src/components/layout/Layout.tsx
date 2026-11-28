@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { MinimalHeader } from './MinimalHeader';
 import { landingBrand } from '@/components/landing/brand';
@@ -9,6 +9,19 @@ import { SidebarTopBar } from './SidebarTopBar';
 import { MobileNav } from './MobileNav';
 
 const isHome = (path: string) => path === '/' || path === '';
+
+function AmbientSky({ theme }: { theme: Parameters<typeof landingBrand>[0] }) {
+  const [hidden, setHidden] = useState(() => document.hidden);
+
+  useEffect(() => {
+    const syncVisibility = () => setHidden(document.hidden);
+    document.addEventListener('visibilitychange', syncVisibility);
+    syncVisibility();
+    return () => document.removeEventListener('visibilitychange', syncVisibility);
+  }, []);
+
+  return <div aria-hidden="true" className="app-atmosphere" data-paused={hidden} style={landingBrand(theme)} />;
+}
 
 export function Layout() {
   const location = useLocation();
@@ -29,8 +42,8 @@ export function Layout() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="fixed inset-0 grid-pattern pointer-events-none opacity-50" />
+    <div className="app-shell min-h-screen">
+      <AmbientSky theme={theme} />
       <div className="fixed left-0 top-0 bottom-0 w-56 z-40 hidden md:block">
         <AppSidebar />
       </div>
