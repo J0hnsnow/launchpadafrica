@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { GlowCard, SectionTitle } from '@/components/ui-brand';
 import {
   Table,
   TableBody,
@@ -19,9 +19,9 @@ interface ScoreboardProps {
 }
 
 function getRankBadge(rank: number) {
-  if (rank === 1) return { icon: Trophy, label: '1st', className: 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 border-yellow-500/40' };
-  if (rank === 2) return { icon: Medal, label: '2nd', className: 'bg-slate-400/20 text-slate-600 dark:text-slate-300 border-slate-400/40' };
-  if (rank === 3) return { icon: Award, label: '3rd', className: 'bg-amber-600/20 text-amber-700 dark:text-amber-400 border-amber-600/40' };
+  if (rank === 1) return { icon: Trophy, label: '1st', className: 'bg-primary/10 text-primary border-primary/30' };
+  if (rank === 2) return { icon: Medal, label: '2nd', className: 'bg-secondary text-secondary-foreground border-border' };
+  if (rank === 3) return { icon: Award, label: '3rd', className: 'bg-accent/10 text-accent border-accent/30' };
   if (rank <= 10) return { icon: Star, label: `#${rank}`, className: 'bg-primary/10 text-primary border-primary/30' };
   return null;
 }
@@ -33,9 +33,9 @@ export function Scoreboard({
   showRank = true,
 }: ScoreboardProps) {
   const getRankIcon = (rank: number) => {
-    if (rank === 1) return <Trophy className="w-5 h-5 text-yellow-500" />;
-    if (rank === 2) return <Medal className="w-5 h-5 text-gray-400" />;
-    if (rank === 3) return <Award className="w-5 h-5 text-amber-600" />;
+    if (rank === 1) return <Trophy className="w-5 h-5 text-primary" />;
+    if (rank === 2) return <Medal className="w-5 h-5 text-muted-foreground" />;
+    if (rank === 3) return <Award className="w-5 h-5 text-accent" />;
     return (
       <span className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-sm font-medium">
         {rank}
@@ -44,24 +44,24 @@ export function Scoreboard({
   };
 
   return (
-    <Card className="glass-card">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+    <GlowCard as="section">
+      <header className="mb-5 space-y-2">
+        <SectionTitle>
           <Trophy className="w-5 h-5 text-primary" />
           Scoreboard
-        </CardTitle>
+        </SectionTitle>
         <p className="text-sm text-muted-foreground">
           Rankings based on judge scores. Updates as judges submit scores.
         </p>
-      </CardHeader>
-      <CardContent>
+      </header>
+      <div>
         {scores.length === 0 ? (
-          <p className="text-muted-foreground text-center py-8">No scores yet. Judges can submit scores during the judging phase.</p>
+          <p className="brand-inset text-muted-foreground text-center">No scores yet. Judges can submit scores during the judging phase.</p>
         ) : (
-          <Table>
+          <Table className="brand-table" aria-label={`${hackathonName} scoreboard`}>
             <TableHeader>
               <TableRow>
-                {showRank && <TableHead className="w-16">Rank</TableHead>}
+                {showRank && <TableHead className="w-12">Rank</TableHead>}
                 <TableHead>Project</TableHead>
                 <TableHead className="text-right">Avg score</TableHead>
                 <TableHead className="text-right">Total</TableHead>
@@ -78,9 +78,9 @@ export function Scoreboard({
                     {showRank && (
                       <TableCell className="font-medium">
                         <div className="flex items-center gap-2">
-                          {getRankIcon(rank)}
+                          <span className={badge ? 'hidden 2xl:inline-flex' : 'inline-flex'}>{getRankIcon(rank)}</span>
                           {badge && (
-                            <Badge variant="outline" className={badge.className}>
+                            <Badge variant="outline" className={`${badge.className} whitespace-nowrap px-1.5`}>
                               {BadgeIcon && <BadgeIcon className="w-3 h-3 mr-1" />}
                               {badge.label}
                             </Badge>
@@ -89,16 +89,16 @@ export function Scoreboard({
                       </TableCell>
                     )}
                     <TableCell className="font-medium">{row.projectName}</TableCell>
-                    <TableCell className="text-right">{row.averageScore}</TableCell>
-                    <TableCell className="text-right">{row.totalScore}</TableCell>
-                    <TableCell className="text-right">{row.scoreCount}</TableCell>
+                    <TableCell className="text-right tabular-nums">{row.averageScore}</TableCell>
+                    <TableCell className="text-right tabular-nums">{row.totalScore}</TableCell>
+                    <TableCell className="text-right tabular-nums">{row.scoreCount}</TableCell>
                   </TableRow>
                 );
               })}
             </TableBody>
           </Table>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </GlowCard>
   );
 }

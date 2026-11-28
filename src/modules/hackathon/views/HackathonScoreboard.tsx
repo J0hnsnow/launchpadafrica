@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button';
 import { useHackathonStore } from '../services/hackathon-store';
 import { Scoreboard } from '../components/Scoreboard';
 import { AwardsPanel } from '../components/AwardsPanel';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Trophy } from 'lucide-react';
+import { EmptyState, GlowCard, PageHeader, SkeletonCard } from '@/components/ui-brand';
 
 /** Public scoreboard view for a hackathon (no manage actions). */
 export function HackathonScoreboard() {
@@ -18,28 +19,30 @@ export function HackathonScoreboard() {
   const hackathon = id ? getHackathonById(id) : undefined;
   if (!id) {
     return (
-      <div className="container py-8">
-        <p className="text-muted-foreground">Invalid hackathon.</p>
-        <Button asChild variant="link" className="mt-4">
-          <Link to="/hackathons">Back to Hackathons</Link>
-        </Button>
+      <div className="brand-page brand-backdrop brand-stack">
+        <GlowCard>
+          <EmptyState icon={Trophy} title="Invalid hackathon.">
+            <Button asChild variant="outline"><Link to="/hackathons">Back to Hackathons</Link></Button>
+          </EmptyState>
+        </GlowCard>
       </div>
     );
   }
   if (isLoading && !hackathon) {
     return (
-      <div className="container py-8">
-        <p className="text-muted-foreground">Loading scoreboard...</p>
+      <div className="brand-page brand-backdrop brand-stack">
+        <SkeletonCard label="Loading scoreboard..." />
       </div>
     );
   }
   if (!hackathon) {
     return (
-      <div className="container py-8">
-        <p className="text-muted-foreground">Hackathon not found.</p>
-        <Button asChild variant="link" className="mt-4">
-          <Link to="/hackathons">Back to Hackathons</Link>
-        </Button>
+      <div className="brand-page brand-backdrop brand-stack">
+        <GlowCard>
+          <EmptyState icon={Trophy} title="Hackathon not found.">
+            <Button asChild variant="outline"><Link to="/hackathons">Back to Hackathons</Link></Button>
+          </EmptyState>
+        </GlowCard>
       </div>
     );
   }
@@ -48,8 +51,8 @@ export function HackathonScoreboard() {
   const awards = getAwards(hackathon.id);
 
   return (
-    <div className="container py-8">
-      <div className="mb-6">
+    <div className="brand-page brand-backdrop brand-stack">
+      <div>
         <Button asChild variant="ghost" size="sm" className="gap-2">
           <Link to={`/hackathon/${hackathon.id}`}>
             <ArrowLeft className="w-4 h-4" />
@@ -57,10 +60,9 @@ export function HackathonScoreboard() {
           </Link>
         </Button>
       </div>
-      <h1 className="text-2xl font-bold mb-2">{hackathon.name} – Scoreboard</h1>
-      <p className="text-muted-foreground mb-8">Live rankings and awards.</p>
-      <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+      <PageHeader title={<>{hackathon.name} – Scoreboard</>} description="Live rankings and awards." />
+      <div className="brand-columns">
+        <div>
           <Scoreboard
             hackathonId={hackathon.id}
             hackathonName={hackathon.name}

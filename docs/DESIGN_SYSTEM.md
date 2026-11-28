@@ -46,3 +46,5 @@ For an existing element, use `brand-glass` for its panel, `brand-glow` for its e
 Use `brand-artwork` for a decorative media area with a static orbital pattern. Size the area in its layout. Hackathon cards and avatar links use `EventArtwork` to place the optional event image over an icon or initials. If the image is absent or fails to load, the fallback stays visible. Keep the event name in the accompanying text or accessible link label.
 
 Add `brand-tabs-flow` alongside `brand-tabs` on a tablist with a variable number of controls. Its columns wrap with the available panel width, including when an additional role-specific tab appears.
+
+Apply `brand-table` to a semantic data table for compact mono headers, tabular figures and alternating row shading. Right-align numeric columns and keep descriptive columns free to wrap on narrow screens.
