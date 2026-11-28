@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Moon, Sun } from 'lucide-react';
+import { ArrowUpRight, Moon, Sun, UserRound } from 'lucide-react';
 import { BrandMark } from '@/components/landing/BrandMark';
 import { useAuthStore } from '@/store/auth-store';
 import { useAppStore } from '@/store/app-store';
@@ -27,7 +27,9 @@ export function MinimalHeader() {
           </button>
           {isAuthenticated ? (
             <>
-              <Link className="lp-login" to="/profile">{user?.name?.split(' ')[0] || 'Profile'}</Link>
+              <Link className="lp-login lp-profile" to="/profile" aria-label="Your profile">
+                <UserRound size={16} /><span>{user?.name?.split(' ')[0] || 'Profile'}</span>
+              </Link>
               <button className="lp-btn lp-btn-small" onClick={logout}>Log out</button>
             </>
           ) : (

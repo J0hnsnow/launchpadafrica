@@ -9,9 +9,9 @@ const appear: Variants = { hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y:
 
 function NetworkStats({ feed }: { feed: LandingFeed }) {
   const stats = [
-    { label: 'Active startups', value: feed.startups.data?.filter(s => s.stage?.toLowerCase() !== 'archived').length, icon: Layers3 },
-    { label: 'Listed hackathons', value: feed.hackathons.data?.length, icon: Trophy },
-    { label: 'Ranked startups', value: feed.rankings.data?.length, icon: Orbit },
+    { label: 'Active startup', value: feed.startups.data?.filter(s => s.stage?.toLowerCase() !== 'archived').length, icon: Layers3 },
+    { label: 'Listed hackathon', value: feed.hackathons.data?.length, icon: Trophy },
+    { label: 'Ranked startup', value: feed.rankings.data?.length, icon: Orbit },
   ].filter(stat => (stat.value ?? 0) > 0);
   const pending = feed.startups.isPending || feed.hackathons.isPending || feed.rankings.isPending;
   if (!stats.length && !pending) return null;
@@ -21,7 +21,7 @@ function NetworkStats({ feed }: { feed: LandingFeed }) {
         <span className="lp-status-label"><Radio size={17} /> Network snapshot</span>
         {stats.map(({ icon: Icon, label, value }) => (
           <div className="lp-stat" key={label}>
-            <Icon size={18} strokeWidth={1.5} /><strong>{value?.toLocaleString()}</strong><span>{label}</span>
+            <Icon size={18} strokeWidth={1.5} /><strong>{value?.toLocaleString()}</strong><span>{label}{value === 1 ? '' : 's'}</span>
           </div>
         ))}
         {!stats.length && pending && <div className="lp-stat-loading" role="status"><span className="sr-only">Loading platform statistics</span></div>}

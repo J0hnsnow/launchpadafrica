@@ -22,6 +22,9 @@
 .lp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 15px; min-height: 48px; padding: 0 21px; border: 1px solid transparent; border-radius: 6px; background: var(--lp-action); color: var(--lp-action-ink); font-weight: 650; font-size: .92rem; transition: transform .2s ease, box-shadow .2s ease; }
 .lp-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 24px color-mix(in srgb, var(--lp-mint) 18%, transparent); }
 .lp-btn-small { min-height: 37px; padding-inline: 15px; gap: 9px; font-size: .81rem; }
+.lp-btn, .lp-login { white-space: nowrap; }
+.lp-btn svg { flex-shrink: 0; }
+.lp-profile svg { display: none; }
 .lp-btn-quiet { background: var(--lp-panel); border-color: var(--lp-line); color: var(--lp-ink); }
 .lp-kicker { display: flex; align-items: center; gap: 10px; font: 500 .68rem/1.4 var(--lp-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--lp-highlight); }
 .lp-kicker::before { content: ''; width: 25px; height: 1px; background: currentColor; }
@@ -31,14 +34,19 @@
 .lp-text-link { display: inline-flex; align-items: center; gap: 9px; color: var(--lp-highlight); font-size: .875rem; font-weight: 600; }
 .lp-text-link:hover { text-decoration: underline; text-underline-offset: .22em; }
 @media (max-width: 900px) {
-  .lp-nav { gap: 14px; }
-  .lp-brand { width: 174px; }
-  .lp-account { gap: 10px; }
+  .lp-bar { gap: 10px; }
+  .lp-nav { gap: 12px; }
+  .lp-nav a { font-size: .8rem; }
+  .lp-brand { width: 157px; }
+  .lp-account { gap: 8px; }
 }
 @media (max-width: 767px) {
   .lp-bar { height: 61px; gap: 7px; }
   .lp-nav, .lp-header .lp-login { display: none; }
-  .lp-brand { width: 158px; }
+  .lp-brand { width: 149px; }
+  .lp-header .lp-profile { display: grid; place-items: center; min-height: 32px; min-width: 25px; }
+  .lp-profile svg { display: block; }
+  .lp-profile span { display: none; }
   .lp-btn-small { padding-inline: 11px; }
   .lp-shell { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .lp-shell .mobile-nav { background: var(--lp-bg); border-color: var(--lp-line); }

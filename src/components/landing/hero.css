@@ -39,6 +39,8 @@
   .lp-hero-grid { min-height: 455px; }
   .lp-stat { padding-inline: 8px; gap: 6px; }
   .lp-stat svg { display: none; }
+  .lp-actions { gap: 7px; }
+  .lp-actions .lp-btn { padding-inline: 11px; gap: 6px; font-size: .8rem; }
 }
 @media (max-width: 767px) {
   .lp-hero-grid { grid-template-columns: 1fr; padding: 35px 0 18px; gap: 14px; }
@@ -47,8 +49,8 @@
   .lp-space { aspect-ratio: 1.56; }
   .lp-atlas { max-width: 480px; justify-self: center; }
   .lp-caption { font-size: .56rem; }
-  .lp-actions { margin-top: 21px; gap: 8px; }
-  .lp-actions .lp-btn { padding-inline: 13px; gap: 8px; font-size: .84rem; }
+  .lp-actions { margin-top: 21px; gap: 7px; }
+  .lp-actions .lp-btn { padding-inline: 10px; gap: 7px; font-size: .82rem; }
   .lp-stats-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 4px; padding-block: 16px; }
   .lp-status-label, .lp-stat-loading { grid-column: 1 / -1; }
   .lp-stat { display: grid; gap: 5px; padding: 0 5px 0 10px; }
