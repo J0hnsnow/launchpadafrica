@@ -32,6 +32,8 @@ export default function HackathonSubmit() {
   const [pitchText, setPitchText] = useState('');
   const [repoUrl, setRepoUrl] = useState('');
   const [demoUrl, setDemoUrl] = useState('');
+  const [attachmentUrl, setAttachmentUrl] = useState('');
+  const [uploading, setUploading] = useState(false);
 
   const [submitError, setSubmitError] = useState<string | null>(null);
   useEffect(() => {
