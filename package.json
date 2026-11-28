@@ -7,9 +7,9 @@
   "scripts": {
     "dev": "vite",
     "dev:all": "concurrently \"npm run start\" \"node scripts/wait-for-api.mjs && npm run dev\"",
-    "build": "vite build",
+    "build": "dotenv -c production -v NODE_ENV=production -- vite build",
     "build:dev": "vite build --mode development",
-    "build:prod": "vite build --mode production",
+    "build:prod": "npm run build -- --mode production",
     "start": "tsx server.js",
     "start:dev": "NODE_ENV=development node server.js",
     "start:prod": "NODE_ENV=production node server.js",

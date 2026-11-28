@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { MinimalHeader } from './MinimalHeader';
 import { landingBrand } from '@/components/landing/brand';
@@ -38,7 +39,9 @@ export function Layout() {
           <SidebarTopBar />
         </div>
         <main className="flex-1 p-4 md:p-6 pb-20 md:pb-6">
-          <Outlet />
+          <Suspense fallback={<p role="status" className="p-4 text-muted-foreground">Loading page…</p>}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
       <MobileNav />

@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -5,30 +6,31 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 
-// Fork-launchpad pages (styled frontend)
 import Landing from "@/pages/Landing";
-import Login from "@/pages/Login";
-import Signup from "@/pages/Signup";
-import Dashboard from "@/pages/Dashboard";
-import LaunchPad from "@/pages/LaunchPad";
-import ProjectDetail from "@/pages/ProjectDetail";
-import Hackathons from "@/pages/Hackathons";
-import HackathonDetail from "@/pages/HackathonDetail";
-import HackathonSubmit from "@/pages/HackathonSubmit";
-import MyHackathon from "@/pages/MyHackathon";
-import { HackathonManage, CreateHackathon, HackathonScoreboard } from "@/modules/hackathon";
-import Profile from "@/pages/Profile";
-import Community from "@/pages/Community";
-import About from "@/pages/About";
-import NotFound from "@/pages/NotFound";
-import InvestorExplore from "@/pages/investor/InvestorExplore";
-import InvestorFund from "@/pages/investor/InvestorFund";
-import MyInvestments from "@/pages/investor/MyInvestments";
-import ProjectWallets from "@/pages/investor/ProjectWallets";
 
-// Backend-connected pages (startups API)
-import StartupDetail from "@/pages/StartupDetail";
-import StartupSubmission from "@/pages/StartupSubmission";
+// Keep product screens out of the public landing page’s initial download.
+const Login = lazy(() => import("@/pages/Login"));
+const Signup = lazy(() => import("@/pages/Signup"));
+const Dashboard = lazy(() => import("@/pages/Dashboard"));
+const LaunchPad = lazy(() => import("@/pages/LaunchPad"));
+const ProjectDetail = lazy(() => import("@/pages/ProjectDetail"));
+const Hackathons = lazy(() => import("@/pages/Hackathons"));
+const HackathonDetail = lazy(() => import("@/pages/HackathonDetail"));
+const HackathonSubmit = lazy(() => import("@/pages/HackathonSubmit"));
+const MyHackathon = lazy(() => import("@/pages/MyHackathon"));
+const Profile = lazy(() => import("@/pages/Profile"));
+const Community = lazy(() => import("@/pages/Community"));
+const About = lazy(() => import("@/pages/About"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
+const InvestorExplore = lazy(() => import("@/pages/investor/InvestorExplore"));
+const InvestorFund = lazy(() => import("@/pages/investor/InvestorFund"));
+const MyInvestments = lazy(() => import("@/pages/investor/MyInvestments"));
+const ProjectWallets = lazy(() => import("@/pages/investor/ProjectWallets"));
+const StartupDetail = lazy(() => import("@/pages/StartupDetail"));
+const StartupSubmission = lazy(() => import("@/pages/StartupSubmission"));
+const HackathonManage = lazy(() => import("@/modules/hackathon/views/HackathonManage").then(module => ({ default: module.HackathonManage })));
+const CreateHackathon = lazy(() => import("@/modules/hackathon/views/CreateHackathon").then(module => ({ default: module.CreateHackathon })));
+const HackathonScoreboard = lazy(() => import("@/modules/hackathon/views/HackathonScoreboard").then(module => ({ default: module.HackathonScoreboard })));
 
 const queryClient = new QueryClient();
 

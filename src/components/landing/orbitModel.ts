@@ -21,6 +21,12 @@ function inside(x: number, y: number, coast: Coast) {
   return land;
 }
 
+const regions = coasts.map(coast => {
+  const longitudes = coast.map(([lon]) => lon);
+  const latitudes = coast.map(([, lat]) => lat);
+  return { coast, west: Math.min(...longitudes), east: Math.max(...longitudes), south: Math.min(...latitudes), north: Math.max(...latitudes) };
+});
+
 const rad = Math.PI / 180;
 export function surface(lon: number, lat: number, radius = 1): Point {
   const phi = lat * rad;
@@ -35,9 +41,12 @@ export function landPoints() {
   if (cachedLand) return cachedLand;
   const land: Point[] = [];
   for (let lat = -57; lat < 76; lat += 1.52) {
+    const band = regions.filter(region => lat >= region.south && lat <= region.north);
     const spacing = 1.52 / Math.cos(lat * rad);
     for (let lon = -84; lon < 165; lon += spacing) {
-      if (coasts.some(coast => inside(lon, lat, coast))) land.push(surface(lon, lat, 1.004));
+      if (band.some(region => lon >= region.west && lon <= region.east && inside(lon, lat, region.coast))) {
+        land.push(surface(lon, lat, 1.004));
+      }
     }
   }
   cachedLand = land;
